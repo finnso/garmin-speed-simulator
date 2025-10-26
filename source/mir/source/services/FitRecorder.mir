@@ -1,0 +1,302 @@
+[ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Lang,1,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [WatchUi,2,13,20]; ]
+using Toybox.WatchUi;
+[ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [FitContributor,3,13,27]; ]
+using Toybox.FitContributor;
+[ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 4; @symbol_usingdef<0> = [PhysicsConstants,4,6,22]; ]
+using PhysicsConstants;
+[ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 6; @symbol_classdef = [FitRecorder,6,6,17]; ]
+class FitRecorder {
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 6; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 6; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 7; @position = 16; @symbol_vardef = [speedField,7,16,26]; ]
+    private
+    var speedField;
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 8; @position = 16; @symbol_vardef = [distanceField,8,16,29]; ]
+    private
+    var distanceField;
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 9; @position = 16; @symbol_vardef = [ascentField,9,16,27]; ]
+    private
+    var ascentField;
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 10; @position = 16; @symbol_vardef = [isGpsDisabled,10,16,29]; ]
+    private
+    var isGpsDisabled;
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 11; @position = 16; @symbol_vardef = [dataField,11,16,25]; ]
+    private
+    var dataField;
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 13; @symbol_functiondef = [initialize,13,13,23]; @symbol_param<0> = [dataFieldInstance,13,24,41]; @symbol_param<1> = [gpsDisabled,13,43,54]; ]
+    function initialize(dataFieldInstance, gpsDisabled) as Void {
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_13_56_22_4_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 14 8 ]
+        %tmp.1 = lgetv %dataFieldInstance;
+        symbol [ dataFieldInstance %tmp.1 14 20 37 ];
+        symbol [ dataField ? 14 8 17 ];
+        putv self :dataField %tmp.1;
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 15 8 ]
+        %tmp.2 = lgetv %gpsDisabled;
+        symbol [ gpsDisabled %tmp.2 15 24 35 ];
+        symbol [ isGpsDisabled ? 15 8 21 ];
+        putv self :isGpsDisabled %tmp.2;
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 19 8 ]
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_19_8_21_8_if_stmt:
+        symbol [ isGpsDisabled %tmp.4 19 12 25 ];
+        %tmp.4 = getv ? :isGpsDisabled;
+        bf %tmp.4 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_19_8_21_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_19_8_21_8_if_true:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_19_27_21_8_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 20 12 ]
+        %tmp.5 = self;
+        symbol [ createFields %tmp.6 20 12 24 ];
+        %tmp.6 = getv function %tmp.5 :createFields;
+        invoke %tmp.5 %tmp.6();
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_19_27_21_8_stop:
+        goto @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_19_8_21_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_19_8_21_8_if_end:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_13_56_22_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 25; @symbol_functiondef = [createFields,25,21,33]; ]
+    private
+    function createFields() {
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_25_36_59_4_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 27 8 ]
+        symbol [ dataField %tmp.2 27 21 30 ];
+        %tmp.2 = getv ? :dataField;
+        symbol [ createField %tmp.3 27 31 42 ];
+        %tmp.3 = getv function %tmp.2 :createField;
+        %tmp.4 = "speed";
+        symbol [ PhysicsConstants %tmp.5 29 12 28 ];
+        %tmp.5 = getm $.PhysicsConstants;
+        symbol [ SPEED_NATIVE_NUM %tmp.6 29 29 45 ];
+        %tmp.6 = getv %tmp.5 :SPEED_NATIVE_NUM;
+        symbol [ FitContributor %tmp.7 30 12 26 ];
+        %tmp.7 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.8 30 27 42 ];
+        %tmp.8 = getv %tmp.7 :DATA_TYPE_FLOAT;
+        %tmp.9 = newd 2;
+        %tmp.11 = const :mesgType;
+        symbol [ mesgType %tmp.11 31 15 23 const ];
+        symbol [ FitContributor %tmp.12 31 27 41 ];
+        %tmp.12 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_RECORD %tmp.13 31 42 58 ];
+        %tmp.13 = getv %tmp.12 :MESG_TYPE_RECORD;
+        %tmp.14 = dup %tmp.9;
+        %tmp.15 = aputv %tmp.14 %tmp.11 %tmp.13;
+        %tmp.17 = const :units;
+        symbol [ units %tmp.17 31 61 66 const ];
+        %tmp.18 = "m/s";
+        %tmp.19 = dup %tmp.15;
+        %tmp.20 = aputv %tmp.19 %tmp.17 %tmp.18;
+        %tmp.21 = invoke %tmp.2 %tmp.3(%tmp.4, %tmp.6, %tmp.8, %tmp.20);
+        symbol [ speedField ? 27 8 18 ];
+        putv self :speedField %tmp.21;
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 34 8 ]
+        symbol [ Logger %tmp.23 34 8 14 ];
+        %tmp.23 = getv ? :Logger;
+        symbol [ debug %tmp.24 34 15 20 ];
+        %tmp.24 = getv function %tmp.23 :debug;
+        %tmp.25 = "Enhanced speed field created";
+        invoke %tmp.23 %tmp.24(%tmp.25);
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_25_36_59_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 62; @symbol_functiondef = [recordSpeed,62,13,24]; @symbol_param<0> = [speed,62,25,30]; ]
+    function recordSpeed(speed) {
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_62_32_74_4_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 63 8 ]
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_63_8_66_8_if_stmt:
+        symbol [ isGpsDisabled %tmp.2 63 13 26 ];
+        %tmp.2 = getv ? :isGpsDisabled;
+        %tmp.3 = not %tmp.2;
+        bf %tmp.3 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_63_8_66_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_63_8_66_8_if_true:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_63_28_66_8_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 64 12 ]
+        symbol [ Logger %tmp.5 64 12 18 ];
+        %tmp.5 = getv ? :Logger;
+        symbol [ debug %tmp.6 64 19 24 ];
+        %tmp.6 = getv function %tmp.5 :debug;
+        %tmp.7 = "GPS active - speed not recorded to FIT";
+        invoke %tmp.5 %tmp.6(%tmp.7);
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 65 12 ]
+        ret ?;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_63_28_66_8_stop:
+        goto @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_63_8_66_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_63_8_66_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 68 8 ]
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_68_8_73_8_if_stmt:
+        symbol [ speedField %tmp.9 68 12 22 ];
+        %tmp.9 = getv ? :speedField;
+        %tmp.10 = null;
+        %tmp.11 = ne %tmp.9 %tmp.10;
+        bf %tmp.11 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_68_8_73_8_if_else_false;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_68_8_73_8_if_true:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_68_32_71_8_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 69 12 ]
+        symbol [ speedField %tmp.13 69 12 22 ];
+        %tmp.13 = getv ? :speedField;
+        %tmp.14 = as %tmp.13 { (!Null) };
+        symbol [ setData %tmp.15 69 23 30 ];
+        %tmp.15 = getv function %tmp.14 :setData;
+        %tmp.16 = lgetv %speed;
+        symbol [ speed %tmp.16 69 31 36 ];
+        invoke %tmp.14 %tmp.15(%tmp.16);
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 70 12 ]
+        symbol [ Logger %tmp.18 70 12 18 ];
+        %tmp.18 = getv ? :Logger;
+        symbol [ debug %tmp.19 70 19 24 ];
+        %tmp.19 = getv function %tmp.18 :debug;
+        %tmp.20 = "Speed data written to FIT file: ";
+        %tmp.21 = lgetv %speed;
+        symbol [ speed %tmp.21 70 62 67 ];
+        symbol [ format %tmp.22 70 68 74 ];
+        %tmp.22 = getv function %tmp.21 :format;
+        %tmp.23 = "%.2f";
+        %tmp.24 = invoke %tmp.21 %tmp.22(%tmp.23);
+        %tmp.25 = add %tmp.20 %tmp.24;
+        %tmp.26 = " m/s";
+        %tmp.27 = add %tmp.25 %tmp.26;
+        invoke %tmp.18 %tmp.19(%tmp.27);
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_68_32_71_8_stop:
+        goto @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_68_8_73_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_68_8_73_8_if_else_false:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_71_15_73_8_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 72 12 ]
+        symbol [ Logger %tmp.29 72 12 18 ];
+        %tmp.29 = getv ? :Logger;
+        symbol [ debug %tmp.30 72 19 24 ];
+        %tmp.30 = getv function %tmp.29 :debug;
+        %tmp.31 = "Warning: speedField is null";
+        invoke %tmp.29 %tmp.30(%tmp.31);
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_71_15_73_8_stop:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_68_8_73_8_if_end:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_62_32_74_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 77; @symbol_functiondef = [recordDistance,77,13,27]; @symbol_param<0> = [distance,77,28,36]; ]
+    function recordDistance(distance) {
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_77_38_89_4_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 78 8 ]
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_78_8_81_8_if_stmt:
+        symbol [ isGpsDisabled %tmp.2 78 13 26 ];
+        %tmp.2 = getv ? :isGpsDisabled;
+        %tmp.3 = not %tmp.2;
+        bf %tmp.3 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_78_8_81_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_78_8_81_8_if_true:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_78_28_81_8_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 79 12 ]
+        symbol [ Logger %tmp.5 79 12 18 ];
+        %tmp.5 = getv ? :Logger;
+        symbol [ debug %tmp.6 79 19 24 ];
+        %tmp.6 = getv function %tmp.5 :debug;
+        %tmp.7 = "GPS active - distance not recorded to FIT";
+        invoke %tmp.5 %tmp.6(%tmp.7);
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 80 12 ]
+        ret ?;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_78_28_81_8_stop:
+        goto @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_78_8_81_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_78_8_81_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 83 8 ]
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_83_8_88_8_if_stmt:
+        symbol [ distanceField %tmp.9 83 12 25 ];
+        %tmp.9 = getv ? :distanceField;
+        %tmp.10 = null;
+        %tmp.11 = ne %tmp.9 %tmp.10;
+        bf %tmp.11 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_83_8_88_8_if_else_false;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_83_8_88_8_if_true:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_83_35_86_8_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 84 12 ]
+        symbol [ distanceField %tmp.13 84 12 25 ];
+        %tmp.13 = getv ? :distanceField;
+        %tmp.14 = as %tmp.13 { (!Null) };
+        symbol [ setData %tmp.15 84 26 33 ];
+        %tmp.15 = getv function %tmp.14 :setData;
+        %tmp.16 = lgetv %distance;
+        symbol [ distance %tmp.16 84 34 42 ];
+        invoke %tmp.14 %tmp.15(%tmp.16);
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 85 12 ]
+        symbol [ Logger %tmp.18 85 12 18 ];
+        %tmp.18 = getv ? :Logger;
+        symbol [ debug %tmp.19 85 19 24 ];
+        %tmp.19 = getv function %tmp.18 :debug;
+        %tmp.20 = "Distance data written to FIT file: ";
+        %tmp.21 = lgetv %distance;
+        symbol [ distance %tmp.21 85 65 73 ];
+        symbol [ format %tmp.22 85 74 80 ];
+        %tmp.22 = getv function %tmp.21 :format;
+        %tmp.23 = "%.2f";
+        %tmp.24 = invoke %tmp.21 %tmp.22(%tmp.23);
+        %tmp.25 = add %tmp.20 %tmp.24;
+        %tmp.26 = " m";
+        %tmp.27 = add %tmp.25 %tmp.26;
+        invoke %tmp.18 %tmp.19(%tmp.27);
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_83_35_86_8_stop:
+        goto @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_83_8_88_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_83_8_88_8_if_else_false:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_86_15_88_8_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 87 12 ]
+        symbol [ Logger %tmp.29 87 12 18 ];
+        %tmp.29 = getv ? :Logger;
+        symbol [ debug %tmp.30 87 19 24 ];
+        %tmp.30 = getv function %tmp.29 :debug;
+        %tmp.31 = "Warning: distanceField is null";
+        invoke %tmp.29 %tmp.30(%tmp.31);
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_86_15_88_8_stop:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_83_8_88_8_if_end:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_77_38_89_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 92; @symbol_functiondef = [updateGpsState,92,13,27]; @symbol_param<0> = [gpsDisabled,92,28,39]; ]
+    function updateGpsState(gpsDisabled) {
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_92_41_101_4_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 93 8 ]
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_93_8_100_8_if_stmt:
+        symbol [ isGpsDisabled %tmp.2 93 12 25 ];
+        %tmp.2 = getv ? :isGpsDisabled;
+        %tmp.3 = lgetv %gpsDisabled;
+        symbol [ gpsDisabled %tmp.3 93 29 40 ];
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_93_8_100_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_93_8_100_8_if_true:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_93_42_100_8_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 94 12 ]
+        %tmp.5 = lgetv %gpsDisabled;
+        symbol [ gpsDisabled %tmp.5 94 28 39 ];
+        symbol [ isGpsDisabled ? 94 12 25 ];
+        putv self :isGpsDisabled %tmp.5;
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 97 12 ]
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_12_99_12_if_stmt:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_16_97_47_begin:
+        symbol [ isGpsDisabled %tmp.7 97 16 29 ];
+        %tmp.7 = getv ? :isGpsDisabled;
+        bf %tmp.7 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_12_99_12_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_33_97_47_true:
+        symbol [ speedField %tmp.9 97 33 43 ];
+        %tmp.9 = getv ? :speedField;
+        %tmp.10 = null;
+        %tmp.11 = eq %tmp.9 %tmp.10;
+        push %tmp.11;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_33_97_47_end:
+        %tmp.12 = phi [%tmp.7 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_16_97_47_begin] [%tmp.11 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_33_97_47_true] [%tmp.12 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_33_97_47_end];
+        bf %tmp.12 @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_12_99_12_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_12_99_12_if_true:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_53_99_12_start:
+[ "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc" 98 16 ]
+        %tmp.13 = self;
+        symbol [ createFields %tmp.14 98 16 28 ];
+        %tmp.14 = getv function %tmp.13 :createFields;
+        invoke %tmp.13 %tmp.14();
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_53_99_12_stop:
+        goto @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_12_99_12_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_97_12_99_12_if_end:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_93_42_100_8_stop:
+        goto @C__git_garmin_speed_simulator_source_services_FitRecorder_mc_93_8_100_8_if_end;
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_93_8_100_8_if_end:
+C__git_garmin_speed_simulator_source_services_FitRecorder_mc_92_41_101_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\source\services\FitRecorder.mc"; @line = 1; ]
+<init> {
+}

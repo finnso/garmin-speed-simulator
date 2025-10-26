@@ -1,0 +1,900 @@
+[ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [WatchUi,1,13,20]; ]
+using Toybox.WatchUi;
+[ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [System,2,13,19]; ]
+using Toybox.System;
+[ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [Graphics,3,13,21]; ]
+using Toybox.Graphics;
+[ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [Activity,4,13,21]; ]
+using Toybox.Activity;
+[ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 5; @symbol_usingdef<0> = [Toybox,5,6,12]; @symbol_usingdef<1> = [Lang,5,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 7; @symbol_classdef = [SpeedSimulatorView,7,6,24]; @symbol_extends<0> = [WatchUi,7,33,40]; @symbol_extends<1> = [DataField,7,41,50]; ]
+class SpeedSimulatorView extends WatchUi.DataField {
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 7; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 7; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 9; @position = 16; @symbol_vardef = [settingsManager,9,16,31]; ]
+    private
+    var settingsManager;
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 10; @position = 16; @symbol_vardef = [physicsEngine,10,16,29]; ]
+    private
+    var physicsEngine;
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 11; @position = 16; @symbol_vardef = [fitRecorder,11,16,27]; ]
+    private
+    var fitRecorder;
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 12; @position = 16; @symbol_vardef = [gpsDetector,12,16,27]; ]
+    private
+    var gpsDetector;
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 15; @position = 16; @symbol_vardef = [riderProfile,15,16,28]; ]
+    private
+    var riderProfile;
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 18; @position = 16; @symbol_vardef = [totalDistance,18,16,29]; ]
+    private
+    var totalDistance;
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 19; @position = 16; @symbol_vardef = [lastComputeTime,19,16,31]; ]
+    private
+    var lastComputeTime;
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 20; @position = 16; @symbol_vardef = [currentSpeed,20,16,28]; ]
+    private
+    var currentSpeed;
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 21; @position = 16; @symbol_vardef = [isSimulatorActive,21,16,33]; ]
+    private
+    var isSimulatorActive;
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 23; @symbol_functiondef = [initialize,23,13,23]; ]
+    function initialize() as Void {
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_23_26_49_4_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 24 8 ]
+        symbol [ DataField %tmp.2 24 8 17 ];
+        %tmp.2 = getv ? :DataField;
+        symbol [ initialize %tmp.3 24 18 28 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 27 8 ]
+        symbol [ SettingsManager %tmp.5 27 26 41 ];
+        %tmp.5 = getv ? :SettingsManager;
+        symbol [ getInstance %tmp.6 27 42 53 ];
+        %tmp.6 = getv function %tmp.5 :getInstance;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        symbol [ settingsManager ? 27 8 23 ];
+        putv self :settingsManager %tmp.7;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 28 8 ]
+        symbol [ GpsDetector %tmp.11 28 26 37 ];
+        %tmp.11 = getv ? :GpsDetector;
+        %tmp.8 = newc %tmp.11 ();
+        symbol [ gpsDetector ? 28 8 19 ];
+        putv self :gpsDetector %tmp.8;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 31 8 ]
+        %tmp.12 = 0.0;
+        symbol [ totalDistance ? 31 8 21 ];
+        putv self :totalDistance %tmp.12;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 32 8 ]
+        %tmp.13 = null;
+        symbol [ lastComputeTime ? 32 8 23 ];
+        putv self :lastComputeTime %tmp.13;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 33 8 ]
+        %tmp.14 = 0.0;
+        symbol [ currentSpeed ? 33 8 20 ];
+        putv self :currentSpeed %tmp.14;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 34 8 ]
+        %tmp.15 = false;
+        symbol [ isSimulatorActive ? 34 8 25 ];
+        putv self :isSimulatorActive %tmp.15;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 37 8 ]
+        %tmp.16 = self;
+        symbol [ initializeRiderProfile %tmp.17 37 8 30 ];
+        %tmp.17 = getv function %tmp.16 :initializeRiderProfile;
+        invoke %tmp.16 %tmp.17();
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 40 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_23_26_49_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_23_26_49_4_stop" ]
+        %settings.1 = local;
+        symbol [ settings %settings.1 40 12 20 ];
+        symbol [ settingsManager %tmp.19 40 23 38 ];
+        %tmp.19 = getv ? :settingsManager;
+        symbol [ getSettings %tmp.20 40 39 50 ];
+        %tmp.20 = getv function %tmp.19 :getSettings;
+        %tmp.21 = invoke %tmp.19 %tmp.20();
+        lputv %settings.1 %tmp.21;
+        symbol [ settings %settings.1 40 12 20 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 41 8 ]
+        symbol [ PhysicsEngine %tmp.25 41 28 41 ];
+        %tmp.25 = getv ? :PhysicsEngine;
+        symbol [ riderProfile %tmp.27 42 12 24 ];
+        %tmp.27 = getv ? :riderProfile;
+        %tmp.28 = lgetv %settings.1;
+        symbol [ settings %tmp.28 43 12 20 ];
+        %tmp.29 = "gradient";
+        %tmp.30 = agetv %tmp.28 %tmp.29;
+        %tmp.31 = lgetv %settings.1;
+        symbol [ settings %tmp.31 44 12 20 ];
+        %tmp.32 = "ascentRate";
+        %tmp.33 = agetv %tmp.31 %tmp.32;
+        %tmp.22 = newc %tmp.25 (%tmp.27, %tmp.30, %tmp.33);
+        symbol [ physicsEngine ? 41 8 21 ];
+        putv self :physicsEngine %tmp.22;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 48 8 ]
+        %tmp.34 = null;
+        symbol [ fitRecorder ? 48 8 19 ];
+        putv self :fitRecorder %tmp.34;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_23_26_49_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 52; @symbol_functiondef = [initializeRiderProfile,52,21,43]; ]
+    private
+    function initializeRiderProfile() {
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_52_46_69_4_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 53 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_52_46_69_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_52_46_69_4_stop" ]
+        %settings.1 = local;
+        symbol [ settings %settings.1 53 12 20 ];
+        symbol [ settingsManager %tmp.2 53 23 38 ];
+        %tmp.2 = getv ? :settingsManager;
+        symbol [ getSettings %tmp.3 53 39 50 ];
+        %tmp.3 = getv function %tmp.2 :getSettings;
+        %tmp.4 = invoke %tmp.2 %tmp.3();
+        lputv %settings.1 %tmp.4;
+        symbol [ settings %settings.1 53 12 20 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 56 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_52_46_69_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_52_46_69_4_stop" ]
+        %bikeProfile.2 = local;
+        symbol [ bikeProfile %bikeProfile.2 56 12 23 ];
+        symbol [ BikeProfile %tmp.6 56 26 37 ];
+        %tmp.6 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.7 56 38 52 ];
+        %tmp.7 = getv function %tmp.6 :getBikeProfile;
+        %tmp.8 = lgetv %settings.1;
+        symbol [ settings %tmp.8 56 53 61 ];
+        %tmp.9 = "bikeType";
+        %tmp.10 = agetv %tmp.8 %tmp.9;
+        %tmp.11 = invoke %tmp.6 %tmp.7(%tmp.10);
+        lputv %bikeProfile.2 %tmp.11;
+        symbol [ bikeProfile %bikeProfile.2 56 12 23 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 59 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_52_46_69_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_52_46_69_4_stop" ]
+        %wheelsetFactor.3 = local;
+        symbol [ wheelsetFactor %wheelsetFactor.3 59 12 26 ];
+        symbol [ BikeProfile %tmp.13 59 29 40 ];
+        %tmp.13 = getv ? :BikeProfile;
+        symbol [ getWheelsetFactor %tmp.14 59 41 58 ];
+        %tmp.14 = getv function %tmp.13 :getWheelsetFactor;
+        %tmp.15 = lgetv %settings.1;
+        symbol [ settings %tmp.15 59 59 67 ];
+        %tmp.16 = "wheelset";
+        %tmp.17 = agetv %tmp.15 %tmp.16;
+        %tmp.18 = invoke %tmp.13 %tmp.14(%tmp.17);
+        lputv %wheelsetFactor.3 %tmp.18;
+        symbol [ wheelsetFactor %wheelsetFactor.3 59 12 26 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 62 8 ]
+        symbol [ RiderProfile %tmp.22 62 27 39 ];
+        %tmp.22 = getv ? :RiderProfile;
+        %tmp.23 = lgetv %settings.1;
+        symbol [ settings %tmp.23 63 12 20 ];
+        %tmp.24 = "weight";
+        %tmp.25 = agetv %tmp.23 %tmp.24;
+        %tmp.26 = lgetv %settings.1;
+        symbol [ settings %tmp.26 64 12 20 ];
+        %tmp.27 = "height";
+        %tmp.28 = agetv %tmp.26 %tmp.27;
+        %tmp.29 = lgetv %settings.1;
+        symbol [ settings %tmp.29 65 12 20 ];
+        %tmp.30 = "bikeWeight";
+        %tmp.31 = agetv %tmp.29 %tmp.30;
+        %tmp.32 = lgetv %bikeProfile.2;
+        symbol [ bikeProfile %tmp.32 66 12 23 ];
+        %tmp.33 = lgetv %wheelsetFactor.3;
+        symbol [ wheelsetFactor %tmp.33 67 12 26 ];
+        %tmp.19 = newc %tmp.22 (%tmp.25, %tmp.28, %tmp.31, %tmp.32, %tmp.33);
+        symbol [ riderProfile ? 62 8 20 ];
+        putv self :riderProfile %tmp.19;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_52_46_69_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 72; @symbol_functiondef = [onUpdate,72,13,21]; @symbol_param<0> = [dc,72,22,24]; ]
+    function onUpdate(dc) {
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 74 8 ]
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 74 8 10 ];
+        symbol [ setColor %tmp.2 74 11 19 ];
+        %tmp.2 = getv function %tmp.1 :setColor;
+        symbol [ Graphics %tmp.3 74 20 28 ];
+        %tmp.3 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.4 74 29 40 ];
+        %tmp.4 = getv %tmp.3 :COLOR_BLACK;
+        symbol [ Graphics %tmp.5 74 42 50 ];
+        %tmp.5 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.6 74 51 62 ];
+        %tmp.6 = getv %tmp.5 :COLOR_WHITE;
+        invoke %tmp.1 %tmp.2(%tmp.4, %tmp.6);
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 75 8 ]
+        %tmp.7 = lgetv %dc;
+        symbol [ dc %tmp.7 75 8 10 ];
+        symbol [ clear %tmp.8 75 11 16 ];
+        %tmp.8 = getv function %tmp.7 :clear;
+        invoke %tmp.7 %tmp.8();
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 78 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_stop" ]
+        %width.1 = local;
+        symbol [ width %width.1 78 12 17 ];
+        %tmp.9 = lgetv %dc;
+        symbol [ dc %tmp.9 78 20 22 ];
+        symbol [ getWidth %tmp.10 78 23 31 ];
+        %tmp.10 = getv function %tmp.9 :getWidth;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        lputv %width.1 %tmp.11;
+        symbol [ width %width.1 78 12 17 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 79 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_stop" ]
+        %height.2 = local;
+        symbol [ height %height.2 79 12 18 ];
+        %tmp.12 = lgetv %dc;
+        symbol [ dc %tmp.12 79 21 23 ];
+        symbol [ getHeight %tmp.13 79 24 33 ];
+        %tmp.13 = getv function %tmp.12 :getHeight;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        lputv %height.2 %tmp.14;
+        symbol [ height %height.2 79 12 18 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 82 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_stop" ]
+        %simulationStatus.3 = local;
+        symbol [ simulationStatus %simulationStatus.3 82 12 28 ];
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_begin:
+        symbol [ isSimulatorActive %tmp.16 82 31 48 ];
+        %tmp.16 = getv ? :isSimulatorActive;
+        bf %tmp.16 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_else_false;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_true:
+        %tmp.17 = "ON";
+        push %tmp.17;
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_else_false:
+        %tmp.18 = "OFF";
+        push %tmp.18;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_end:
+        %tmp.19 = phi [%tmp.16 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_begin] [%tmp.17 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_true] [%tmp.18 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_else_false] [%tmp.19 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_82_31_82_58_end];
+        lputv %simulationStatus.3 %tmp.19;
+        symbol [ simulationStatus %simulationStatus.3 82 12 28 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 83 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_stop" ]
+        %statusColor.4 = local;
+        symbol [ statusColor %statusColor.4 83 12 23 ];
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_begin:
+        symbol [ isSimulatorActive %tmp.21 83 26 43 ];
+        %tmp.21 = getv ? :isSimulatorActive;
+        bf %tmp.21 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_else_false;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_true:
+        symbol [ Graphics %tmp.22 83 46 54 ];
+        %tmp.22 = getm $.Toybox.Graphics;
+        symbol [ COLOR_GREEN %tmp.23 83 55 66 ];
+        %tmp.23 = getv %tmp.22 :COLOR_GREEN;
+        push %tmp.23;
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_else_false:
+        symbol [ Graphics %tmp.24 83 69 77 ];
+        %tmp.24 = getm $.Toybox.Graphics;
+        symbol [ COLOR_RED %tmp.25 83 78 87 ];
+        %tmp.25 = getv %tmp.24 :COLOR_RED;
+        push %tmp.25;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_end:
+        %tmp.26 = phi [%tmp.21 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_begin] [%tmp.23 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_true] [%tmp.25 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_else_false] [%tmp.26 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_83_26_83_78_end];
+        lputv %statusColor.4 %tmp.26;
+        symbol [ statusColor %statusColor.4 83 12 23 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 86 8 ]
+        %tmp.27 = lgetv %dc;
+        symbol [ dc %tmp.27 86 8 10 ];
+        symbol [ setColor %tmp.28 86 11 19 ];
+        %tmp.28 = getv function %tmp.27 :setColor;
+        symbol [ Graphics %tmp.29 86 20 28 ];
+        %tmp.29 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.30 86 29 40 ];
+        %tmp.30 = getv %tmp.29 :COLOR_BLACK;
+        symbol [ Graphics %tmp.31 86 42 50 ];
+        %tmp.31 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.32 86 51 68 ];
+        %tmp.32 = getv %tmp.31 :COLOR_TRANSPARENT;
+        invoke %tmp.27 %tmp.28(%tmp.30, %tmp.32);
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 87 8 ]
+        %tmp.33 = lgetv %dc;
+        symbol [ dc %tmp.33 87 8 10 ];
+        symbol [ drawText %tmp.34 87 11 19 ];
+        %tmp.34 = getv function %tmp.33 :drawText;
+        %tmp.35 = lgetv %width.1;
+        symbol [ width %tmp.35 88 12 17 ];
+        %tmp.36 = 2;
+        %tmp.37 = div %tmp.35 %tmp.36;
+        %tmp.38 = lgetv %height.2;
+        symbol [ height %tmp.38 89 12 18 ];
+        %tmp.39 = 2;
+        %tmp.40 = div %tmp.38 %tmp.39;
+        %tmp.41 = 60;
+        %tmp.42 = sub %tmp.40 %tmp.41;
+        symbol [ Graphics %tmp.43 90 12 20 ];
+        %tmp.43 = getm $.Toybox.Graphics;
+        symbol [ FONT_TINY %tmp.44 90 21 30 ];
+        %tmp.44 = getv %tmp.43 :FONT_TINY;
+        %tmp.45 = "Speed simulation";
+        symbol [ Graphics %tmp.46 92 12 20 ];
+        %tmp.46 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.47 92 21 40 ];
+        %tmp.47 = getv %tmp.46 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.33 %tmp.34(%tmp.37, %tmp.42, %tmp.44, %tmp.45, %tmp.47);
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 96 8 ]
+        %tmp.48 = lgetv %dc;
+        symbol [ dc %tmp.48 96 8 10 ];
+        symbol [ setColor %tmp.49 96 11 19 ];
+        %tmp.49 = getv function %tmp.48 :setColor;
+        %tmp.50 = lgetv %statusColor.4;
+        symbol [ statusColor %tmp.50 96 20 31 ];
+        symbol [ Graphics %tmp.51 96 33 41 ];
+        %tmp.51 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.52 96 42 59 ];
+        %tmp.52 = getv %tmp.51 :COLOR_TRANSPARENT;
+        invoke %tmp.48 %tmp.49(%tmp.50, %tmp.52);
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 97 8 ]
+        %tmp.53 = lgetv %dc;
+        symbol [ dc %tmp.53 97 8 10 ];
+        symbol [ drawText %tmp.54 97 11 19 ];
+        %tmp.54 = getv function %tmp.53 :drawText;
+        %tmp.55 = lgetv %width.1;
+        symbol [ width %tmp.55 98 12 17 ];
+        %tmp.56 = 2;
+        %tmp.57 = div %tmp.55 %tmp.56;
+        %tmp.58 = lgetv %height.2;
+        symbol [ height %tmp.58 99 12 18 ];
+        %tmp.59 = 2;
+        %tmp.60 = div %tmp.58 %tmp.59;
+        %tmp.61 = 20;
+        %tmp.62 = sub %tmp.60 %tmp.61;
+        symbol [ Graphics %tmp.63 100 12 20 ];
+        %tmp.63 = getm $.Toybox.Graphics;
+        symbol [ FONT_LARGE %tmp.64 100 21 31 ];
+        %tmp.64 = getv %tmp.63 :FONT_LARGE;
+        %tmp.65 = lgetv %simulationStatus.3;
+        symbol [ simulationStatus %tmp.65 101 12 28 ];
+        symbol [ Graphics %tmp.66 102 12 20 ];
+        %tmp.66 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.67 102 21 40 ];
+        %tmp.67 = getv %tmp.66 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.53 %tmp.54(%tmp.57, %tmp.62, %tmp.64, %tmp.65, %tmp.67);
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 106 8 ]
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_106_8_117_8_if_stmt:
+        symbol [ isSimulatorActive %tmp.69 106 12 29 ];
+        %tmp.69 = getv ? :isSimulatorActive;
+        bf %tmp.69 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_106_8_117_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_106_8_117_8_if_true:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_106_31_117_8_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 107 12 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_106_31_117_8_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_106_31_117_8_stop" ]
+        %speedDisplayValue.5 = local;
+        symbol [ speedDisplayValue %speedDisplayValue.5 107 16 33 ];
+        %tmp.70 = self;
+        symbol [ formatSpeed %tmp.71 107 36 47 ];
+        %tmp.71 = getv function %tmp.70 :formatSpeed;
+        symbol [ currentSpeed %tmp.73 107 48 60 ];
+        %tmp.73 = getv ? :currentSpeed;
+        %tmp.74 = invoke %tmp.70 %tmp.71(%tmp.73);
+        lputv %speedDisplayValue.5 %tmp.74;
+        symbol [ speedDisplayValue %speedDisplayValue.5 107 16 33 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 109 12 ]
+        %tmp.75 = lgetv %dc;
+        symbol [ dc %tmp.75 109 12 14 ];
+        symbol [ setColor %tmp.76 109 15 23 ];
+        %tmp.76 = getv function %tmp.75 :setColor;
+        symbol [ Graphics %tmp.77 109 24 32 ];
+        %tmp.77 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.78 109 33 44 ];
+        %tmp.78 = getv %tmp.77 :COLOR_BLACK;
+        symbol [ Graphics %tmp.79 109 46 54 ];
+        %tmp.79 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.80 109 55 72 ];
+        %tmp.80 = getv %tmp.79 :COLOR_TRANSPARENT;
+        invoke %tmp.75 %tmp.76(%tmp.78, %tmp.80);
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 110 12 ]
+        %tmp.81 = lgetv %dc;
+        symbol [ dc %tmp.81 110 12 14 ];
+        symbol [ drawText %tmp.82 110 15 23 ];
+        %tmp.82 = getv function %tmp.81 :drawText;
+        %tmp.83 = lgetv %width.1;
+        symbol [ width %tmp.83 111 16 21 ];
+        %tmp.84 = 2;
+        %tmp.85 = div %tmp.83 %tmp.84;
+        %tmp.86 = lgetv %height.2;
+        symbol [ height %tmp.86 112 16 22 ];
+        %tmp.87 = 2;
+        %tmp.88 = div %tmp.86 %tmp.87;
+        %tmp.89 = 40;
+        %tmp.90 = add %tmp.88 %tmp.89;
+        symbol [ Graphics %tmp.91 113 16 24 ];
+        %tmp.91 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.92 113 25 36 ];
+        %tmp.92 = getv %tmp.91 :FONT_MEDIUM;
+        %tmp.93 = lgetv %speedDisplayValue.5;
+        symbol [ speedDisplayValue %tmp.93 114 16 33 ];
+        symbol [ Graphics %tmp.94 115 16 24 ];
+        %tmp.94 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.95 115 25 44 ];
+        %tmp.95 = getv %tmp.94 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.81 %tmp.82(%tmp.85, %tmp.90, %tmp.92, %tmp.93, %tmp.95);
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_106_31_117_8_stop:
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_106_8_117_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_106_8_117_8_if_end:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_72_26_118_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 121; @symbol_functiondef = [compute,121,13,20]; @symbol_param<0> = [info,121,21,25]; ]
+    function compute(info) {
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_121_27_173_4_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 123 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_121_27_173_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_121_27_173_4_stop" ]
+        %isGpsEnabled.1 = local;
+        symbol [ isGpsEnabled %isGpsEnabled.1 123 12 24 ];
+        symbol [ gpsDetector %tmp.2 123 27 38 ];
+        %tmp.2 = getv ? :gpsDetector;
+        symbol [ isGpsActive %tmp.3 123 39 50 ];
+        %tmp.3 = getv function %tmp.2 :isGpsActive;
+        %tmp.4 = lgetv %info;
+        symbol [ info %tmp.4 123 51 55 ];
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %isGpsEnabled.1 %tmp.5;
+        symbol [ isGpsEnabled %isGpsEnabled.1 123 12 24 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 126 8 ]
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_126_8_128_8_if_stmt:
+        symbol [ fitRecorder %tmp.7 126 12 23 ];
+        %tmp.7 = getv ? :fitRecorder;
+        %tmp.8 = null;
+        %tmp.9 = eq %tmp.7 %tmp.8;
+        bf %tmp.9 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_126_8_128_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_126_8_128_8_if_true:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_126_33_128_8_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 127 12 ]
+        symbol [ FitRecorder %tmp.13 127 30 41 ];
+        %tmp.13 = getv ? :FitRecorder;
+        %tmp.14 = self;
+        symbol [ self %tmp.14 127 42 46 ];
+        %tmp.15 = lgetv %isGpsEnabled.1;
+        symbol [ isGpsEnabled %tmp.15 127 49 61 ];
+        %tmp.16 = not %tmp.15;
+        %tmp.10 = newc %tmp.13 (%tmp.14, %tmp.16);
+        symbol [ fitRecorder ? 127 12 23 ];
+        putv self :fitRecorder %tmp.10;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_126_33_128_8_stop:
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_126_8_128_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_126_8_128_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 131 8 ]
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_131_8_135_8_if_stmt:
+        %tmp.17 = lgetv %isGpsEnabled.1;
+        symbol [ isGpsEnabled %tmp.17 131 12 24 ];
+        bf %tmp.17 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_131_8_135_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_131_8_135_8_if_true:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_131_26_135_8_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 132 12 ]
+        %tmp.18 = false;
+        symbol [ isSimulatorActive ? 132 12 29 ];
+        putv self :isSimulatorActive %tmp.18;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 133 12 ]
+        symbol [ Logger %tmp.20 133 12 18 ];
+        %tmp.20 = getv ? :Logger;
+        symbol [ debug %tmp.21 133 19 24 ];
+        %tmp.21 = getv function %tmp.20 :debug;
+        %tmp.22 = "GPS active - Speed simulation disabled";
+        invoke %tmp.20 %tmp.21(%tmp.22);
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 134 12 ]
+        %tmp.23 = null;
+        ret %tmp.23;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_131_26_135_8_stop:
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_131_8_135_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_131_8_135_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 138 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_121_27_173_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_121_27_173_4_stop" ]
+        %power.2 = local;
+        symbol [ power %power.2 138 12 17 ];
+        %tmp.24 = lgetv %info;
+        symbol [ info %tmp.24 138 20 24 ];
+        symbol [ currentPower %tmp.25 138 25 37 ];
+        %tmp.25 = getv %tmp.24 :currentPower;
+        lputv %power.2 %tmp.25;
+        symbol [ power %power.2 138 12 17 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 139 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_121_27_173_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_121_27_173_4_stop" ]
+        %cadence.3 = local;
+        symbol [ cadence %cadence.3 139 12 19 ];
+        %tmp.26 = lgetv %info;
+        symbol [ info %tmp.26 139 22 26 ];
+        symbol [ currentCadence %tmp.27 139 27 41 ];
+        %tmp.27 = getv %tmp.26 :currentCadence;
+        lputv %cadence.3 %tmp.27;
+        symbol [ cadence %cadence.3 139 12 19 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 141 8 ]
+        symbol [ Logger %tmp.29 141 8 14 ];
+        %tmp.29 = getv ? :Logger;
+        symbol [ debug %tmp.30 141 15 20 ];
+        %tmp.30 = getv function %tmp.29 :debug;
+        %tmp.31 = "Sensor Data - Power: ";
+        %tmp.32 = lgetv %power.2;
+        symbol [ power %tmp.32 141 47 52 ];
+        %tmp.33 = add %tmp.31 %tmp.32;
+        %tmp.34 = "W, Cadence: ";
+        %tmp.35 = add %tmp.33 %tmp.34;
+        %tmp.36 = lgetv %cadence.3;
+        symbol [ cadence %tmp.36 141 72 79 ];
+        %tmp.37 = add %tmp.35 %tmp.36;
+        %tmp.38 = "rpm";
+        %tmp.39 = add %tmp.37 %tmp.38;
+        invoke %tmp.29 %tmp.30(%tmp.39);
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 144 8 ]
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_8_160_8_if_stmt:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_12_144_81_begin:
+        symbol [ Validators %tmp.41 144 13 23 ];
+        %tmp.41 = getv ? :Validators;
+        symbol [ isValidPower %tmp.42 144 24 36 ];
+        %tmp.42 = getv function %tmp.41 :isValidPower;
+        %tmp.43 = lgetv %power.2;
+        symbol [ power %tmp.43 144 37 42 ];
+        %tmp.44 = invoke %tmp.41 %tmp.42(%tmp.43);
+        %tmp.45 = not %tmp.44;
+        bt %tmp.45 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_8_160_8_if_true;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_47_144_81_false:
+        symbol [ Validators %tmp.47 144 48 58 ];
+        %tmp.47 = getv ? :Validators;
+        symbol [ isValidCadence %tmp.48 144 59 73 ];
+        %tmp.48 = getv function %tmp.47 :isValidCadence;
+        %tmp.49 = lgetv %cadence.3;
+        symbol [ cadence %tmp.49 144 74 81 ];
+        %tmp.50 = invoke %tmp.47 %tmp.48(%tmp.49);
+        %tmp.51 = not %tmp.50;
+        push %tmp.51;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_47_144_81_end:
+        %tmp.52 = phi [%tmp.45 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_12_144_81_begin] [%tmp.51 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_47_144_81_false] [%tmp.52 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_47_144_81_end];
+        bf %tmp.52 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_8_160_8_if_else_false;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_8_160_8_if_true:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_84_153_8_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 146 12 ]
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_146_12_150_12_if_stmt:
+        symbol [ currentSpeed %tmp.54 146 16 28 ];
+        %tmp.54 = getv ? :currentSpeed;
+        %tmp.55 = 0;
+        %tmp.56 = gt %tmp.54 %tmp.55;
+        bf %tmp.56 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_146_12_150_12_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_146_12_150_12_if_true:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_146_34_150_12_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 147 16 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_146_34_150_12_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_146_34_150_12_stop" ]
+        %elapsedTime.4 = local;
+        symbol [ elapsedTime %elapsedTime.4 147 20 31 ];
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_begin:
+        %tmp.57 = lgetv %info;
+        symbol [ info %tmp.57 147 34 38 ];
+        symbol [ elapsedTime %tmp.58 147 39 50 ];
+        %tmp.58 = getv %tmp.57 :elapsedTime;
+        %tmp.59 = null;
+        %tmp.60 = ne %tmp.58 %tmp.59;
+        bf %tmp.60 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_else_false;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_true:
+        %tmp.61 = lgetv %info;
+        symbol [ info %tmp.61 147 61 65 ];
+        symbol [ elapsedTime %tmp.62 147 66 77 ];
+        %tmp.62 = getv %tmp.61 :elapsedTime;
+        push %tmp.62;
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_else_false:
+        %tmp.63 = 0;
+        push %tmp.63;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_end:
+        %tmp.64 = phi [%tmp.60 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_begin] [%tmp.62 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_true] [%tmp.63 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_else_false] [%tmp.64 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_147_34_147_80_end];
+        lputv %elapsedTime.4 %tmp.64;
+        symbol [ elapsedTime %elapsedTime.4 147 20 31 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 148 16 ]
+        symbol [ physicsEngine %tmp.66 148 31 44 ];
+        %tmp.66 = getv ? :physicsEngine;
+        symbol [ calculateCoastDown %tmp.67 148 45 63 ];
+        %tmp.67 = getv function %tmp.66 :calculateCoastDown;
+        %tmp.68 = lgetv %elapsedTime.4;
+        symbol [ elapsedTime %tmp.68 148 64 75 ];
+        %tmp.69 = invoke %tmp.66 %tmp.67(%tmp.68);
+        symbol [ currentSpeed ? 148 16 28 ];
+        putv self :currentSpeed %tmp.69;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 149 16 ]
+        symbol [ Validators %tmp.71 149 31 41 ];
+        %tmp.71 = getv ? :Validators;
+        symbol [ clampSpeed %tmp.72 149 42 52 ];
+        %tmp.72 = getv function %tmp.71 :clampSpeed;
+        symbol [ currentSpeed %tmp.74 149 53 65 ];
+        %tmp.74 = getv ? :currentSpeed;
+        %tmp.75 = invoke %tmp.71 %tmp.72(%tmp.74);
+        symbol [ currentSpeed ? 149 16 28 ];
+        putv self :currentSpeed %tmp.75;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_146_34_150_12_stop:
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_146_12_150_12_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_146_12_150_12_if_end:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 152 12 ]
+        symbol [ Logger %tmp.77 152 12 18 ];
+        %tmp.77 = getv ? :Logger;
+        symbol [ debug %tmp.78 152 19 24 ];
+        %tmp.78 = getv function %tmp.77 :debug;
+        %tmp.79 = "No valid power/cadence - coast down speed: ";
+        symbol [ currentSpeed %tmp.81 152 73 85 ];
+        %tmp.81 = getv ? :currentSpeed;
+        symbol [ format %tmp.82 152 86 92 ];
+        %tmp.82 = getv function %tmp.81 :format;
+        %tmp.83 = "%.1f";
+        %tmp.84 = invoke %tmp.81 %tmp.82(%tmp.83);
+        %tmp.85 = add %tmp.79 %tmp.84;
+        %tmp.86 = " m/s";
+        %tmp.87 = add %tmp.85 %tmp.86;
+        invoke %tmp.77 %tmp.78(%tmp.87);
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_84_153_8_stop:
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_8_160_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_8_160_8_if_else_false:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_153_15_160_8_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 155 12 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_153_15_160_8_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_153_15_160_8_stop" ]
+        %elapsedTime.5 = local;
+        symbol [ elapsedTime %elapsedTime.5 155 16 27 ];
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_begin:
+        %tmp.88 = lgetv %info;
+        symbol [ info %tmp.88 155 30 34 ];
+        symbol [ elapsedTime %tmp.89 155 35 46 ];
+        %tmp.89 = getv %tmp.88 :elapsedTime;
+        %tmp.90 = null;
+        %tmp.91 = ne %tmp.89 %tmp.90;
+        bf %tmp.91 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_else_false;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_true:
+        %tmp.92 = lgetv %info;
+        symbol [ info %tmp.92 155 57 61 ];
+        symbol [ elapsedTime %tmp.93 155 62 73 ];
+        %tmp.93 = getv %tmp.92 :elapsedTime;
+        push %tmp.93;
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_else_false:
+        %tmp.94 = 0;
+        push %tmp.94;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_end:
+        %tmp.95 = phi [%tmp.91 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_begin] [%tmp.93 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_true] [%tmp.94 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_else_false] [%tmp.95 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_155_30_155_76_end];
+        lputv %elapsedTime.5 %tmp.95;
+        symbol [ elapsedTime %elapsedTime.5 155 16 27 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 156 12 ]
+        symbol [ physicsEngine %tmp.97 156 27 40 ];
+        %tmp.97 = getv ? :physicsEngine;
+        symbol [ calculateSpeed %tmp.98 156 41 55 ];
+        %tmp.98 = getv function %tmp.97 :calculateSpeed;
+        %tmp.99 = lgetv %power.2;
+        symbol [ power %tmp.99 156 56 61 ];
+        %tmp.100 = lgetv %cadence.3;
+        symbol [ cadence %tmp.100 156 63 70 ];
+        %tmp.101 = lgetv %elapsedTime.5;
+        symbol [ elapsedTime %tmp.101 156 72 83 ];
+        %tmp.102 = invoke %tmp.97 %tmp.98(%tmp.99, %tmp.100, %tmp.101);
+        symbol [ currentSpeed ? 156 12 24 ];
+        putv self :currentSpeed %tmp.102;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 157 12 ]
+        symbol [ Validators %tmp.104 157 27 37 ];
+        %tmp.104 = getv ? :Validators;
+        symbol [ clampSpeed %tmp.105 157 38 48 ];
+        %tmp.105 = getv function %tmp.104 :clampSpeed;
+        symbol [ currentSpeed %tmp.107 157 49 61 ];
+        %tmp.107 = getv ? :currentSpeed;
+        %tmp.108 = invoke %tmp.104 %tmp.105(%tmp.107);
+        symbol [ currentSpeed ? 157 12 24 ];
+        putv self :currentSpeed %tmp.108;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 159 12 ]
+        symbol [ Logger %tmp.110 159 12 18 ];
+        %tmp.110 = getv ? :Logger;
+        symbol [ debug %tmp.111 159 19 24 ];
+        %tmp.111 = getv function %tmp.110 :debug;
+        %tmp.112 = "Simulated Speed: ";
+        symbol [ currentSpeed %tmp.114 159 47 59 ];
+        %tmp.114 = getv ? :currentSpeed;
+        symbol [ format %tmp.115 159 60 66 ];
+        %tmp.115 = getv function %tmp.114 :format;
+        %tmp.116 = "%.1f";
+        %tmp.117 = invoke %tmp.114 %tmp.115(%tmp.116);
+        %tmp.118 = add %tmp.112 %tmp.117;
+        %tmp.119 = " m/s";
+        %tmp.120 = add %tmp.118 %tmp.119;
+        invoke %tmp.110 %tmp.111(%tmp.120);
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_153_15_160_8_stop:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_144_8_160_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 163 8 ]
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_8_165_8_if_stmt:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_12_163_50_begin:
+        symbol [ currentSpeed %tmp.122 163 12 24 ];
+        %tmp.122 = getv ? :currentSpeed;
+        %tmp.123 = 0;
+        %tmp.124 = gt %tmp.122 %tmp.123;
+        bf %tmp.124 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_8_165_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_32_163_50_true:
+        %tmp.125 = lgetv %info;
+        symbol [ info %tmp.125 163 32 36 ];
+        symbol [ timerTime %tmp.126 163 37 46 ];
+        %tmp.126 = getv %tmp.125 :timerTime;
+        %tmp.127 = null;
+        %tmp.128 = ne %tmp.126 %tmp.127;
+        push %tmp.128;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_32_163_50_end:
+        %tmp.129 = phi [%tmp.124 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_12_163_50_begin] [%tmp.128 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_32_163_50_true] [%tmp.129 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_32_163_50_end];
+        bf %tmp.129 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_8_165_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_8_165_8_if_true:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_56_165_8_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 164 12 ]
+        %tmp.130 = self;
+        symbol [ updateDistance %tmp.131 164 12 26 ];
+        %tmp.131 = getv function %tmp.130 :updateDistance;
+        symbol [ currentSpeed %tmp.133 164 27 39 ];
+        %tmp.133 = getv ? :currentSpeed;
+        %tmp.134 = lgetv %info;
+        symbol [ info %tmp.134 164 41 45 ];
+        symbol [ timerTime %tmp.135 164 46 55 ];
+        %tmp.135 = getv %tmp.134 :timerTime;
+        invoke %tmp.130 %tmp.131(%tmp.133, %tmp.135);
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_56_165_8_stop:
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_8_165_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_163_8_165_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 168 8 ]
+        symbol [ fitRecorder %tmp.137 168 8 19 ];
+        %tmp.137 = getv ? :fitRecorder;
+        symbol [ recordSpeed %tmp.138 168 20 31 ];
+        %tmp.138 = getv function %tmp.137 :recordSpeed;
+        symbol [ currentSpeed %tmp.140 168 32 44 ];
+        %tmp.140 = getv ? :currentSpeed;
+        invoke %tmp.137 %tmp.138(%tmp.140);
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 171 8 ]
+        %tmp.141 = true;
+        symbol [ isSimulatorActive ? 171 8 25 ];
+        putv self :isSimulatorActive %tmp.141;
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 172 8 ]
+        symbol [ currentSpeed %tmp.143 172 15 27 ];
+        %tmp.143 = getv ? :currentSpeed;
+        ret %tmp.143;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_121_27_173_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 176; @symbol_functiondef = [updateDistance,176,21,35]; @symbol_param<0> = [speed,176,36,41]; @symbol_param<1> = [currentTime,176,43,54]; ]
+    private
+    function updateDistance(speed, currentTime) {
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_176_56_190_4_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 177 8 ]
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_8_188_8_if_stmt:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_12_177_54_begin:
+        symbol [ lastComputeTime %tmp.2 177 12 27 ];
+        %tmp.2 = getv ? :lastComputeTime;
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_8_188_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_39_177_54_true:
+        %tmp.5 = lgetv %currentTime;
+        symbol [ currentTime %tmp.5 177 39 50 ];
+        %tmp.6 = null;
+        %tmp.7 = ne %tmp.5 %tmp.6;
+        push %tmp.7;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_39_177_54_end:
+        %tmp.8 = phi [%tmp.4 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_12_177_54_begin] [%tmp.7 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_39_177_54_true] [%tmp.8 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_39_177_54_end];
+        bf %tmp.8 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_8_188_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_8_188_8_if_true:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_60_188_8_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 178 12 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_60_188_8_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_60_188_8_stop" ]
+        %timeDiff.1 = local;
+        symbol [ timeDiff %timeDiff.1 178 16 24 ];
+        %tmp.9 = lgetv %currentTime;
+        symbol [ currentTime %tmp.9 178 28 39 ];
+        %tmp.10 = as %tmp.9 { (!Null) };
+        symbol [ lastComputeTime %tmp.12 178 42 57 ];
+        %tmp.12 = getv ? :lastComputeTime;
+        %tmp.13 = as %tmp.12 { (!Null) };
+        %tmp.14 = sub %tmp.10 %tmp.13;
+        symbol [ toFloat %tmp.15 178 59 66 ];
+        %tmp.15 = getv function %tmp.14 :toFloat;
+        %tmp.16 = invoke %tmp.14 %tmp.15();
+        lputv %timeDiff.1 %tmp.16;
+        symbol [ timeDiff %timeDiff.1 178 16 24 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 181 12 ]
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_181_12_183_12_if_stmt:
+        %tmp.17 = lgetv %timeDiff.1;
+        symbol [ timeDiff %tmp.17 181 16 24 ];
+        %tmp.18 = 1000;
+        %tmp.19 = gt %tmp.17 %tmp.18;
+        bf %tmp.19 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_181_12_183_12_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_181_12_183_12_if_true:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_181_33_183_12_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 182 16 ]
+        %tmp.20 = lgetv %timeDiff.1;
+        symbol [ timeDiff %tmp.20 182 27 35 ];
+        %tmp.21 = 1000.0;
+        %tmp.22 = div %tmp.20 %tmp.21;
+        lputv %timeDiff.1 %tmp.22;
+        symbol [ timeDiff %timeDiff.1 182 16 24 ];
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_181_33_183_12_stop:
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_181_12_183_12_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_181_12_183_12_if_end:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 186 12 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_60_188_8_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_60_188_8_stop" ]
+        %distanceDelta.2 = local;
+        symbol [ distanceDelta %distanceDelta.2 186 16 29 ];
+        %tmp.23 = lgetv %speed;
+        symbol [ speed %tmp.23 186 32 37 ];
+        %tmp.24 = lgetv %timeDiff.1;
+        symbol [ timeDiff %tmp.24 186 40 48 ];
+        %tmp.25 = mul %tmp.23 %tmp.24;
+        lputv %distanceDelta.2 %tmp.25;
+        symbol [ distanceDelta %distanceDelta.2 186 16 29 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 187 12 ]
+        symbol [ totalDistance %tmp.26 187 12 25 ];
+        %tmp.26 = getv self :totalDistance;
+        %tmp.27 = lgetv %distanceDelta.2;
+        symbol [ distanceDelta %tmp.27 187 29 42 ];
+        %tmp.28 = add %tmp.26 %tmp.27;
+        symbol [ totalDistance ? 187 12 25 ];
+        putv self :totalDistance dup %tmp.28;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_60_188_8_stop:
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_8_188_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_177_8_188_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 189 8 ]
+        %tmp.29 = lgetv %currentTime;
+        symbol [ currentTime %tmp.29 189 26 37 ];
+        symbol [ lastComputeTime ? 189 8 23 ];
+        putv self :lastComputeTime %tmp.29;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_176_56_190_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 193; @symbol_functiondef = [formatSpeed,193,21,32]; @symbol_param<0> = [speed,193,33,38]; ]
+    private
+    function formatSpeed(speed) {
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_193_40_201_4_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 194 8 ]
+        [ "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_193_40_201_4_start" "C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_193_40_201_4_stop" ]
+        %deviceSettings.1 = local;
+        symbol [ deviceSettings %deviceSettings.1 194 12 26 ];
+        symbol [ System %tmp.1 194 29 35 ];
+        %tmp.1 = getm $.Toybox.System;
+        symbol [ getDeviceSettings %tmp.2 194 36 53 ];
+        %tmp.2 = getv function %tmp.1 :getDeviceSettings;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %deviceSettings.1 %tmp.3;
+        symbol [ deviceSettings %deviceSettings.1 194 12 26 ];
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 196 8 ]
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_196_8_200_8_if_stmt:
+        %tmp.4 = lgetv %deviceSettings.1;
+        symbol [ deviceSettings %tmp.4 196 12 26 ];
+        symbol [ distanceUnits %tmp.5 196 27 40 ];
+        %tmp.5 = getv %tmp.4 :distanceUnits;
+        symbol [ System %tmp.6 196 44 50 ];
+        %tmp.6 = getm $.Toybox.System;
+        symbol [ UNIT_METRIC %tmp.7 196 51 62 ];
+        %tmp.7 = getv %tmp.6 :UNIT_METRIC;
+        %tmp.8 = eq %tmp.5 %tmp.7;
+        bf %tmp.8 @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_196_8_200_8_if_else_false;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_196_8_200_8_if_true:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_196_64_198_8_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 197 12 ]
+        %tmp.9 = lgetv %speed;
+        symbol [ speed %tmp.9 197 20 25 ];
+        %tmp.10 = 3.6;
+        %tmp.11 = mul %tmp.9 %tmp.10;
+        symbol [ format %tmp.12 197 33 39 ];
+        %tmp.12 = getv function %tmp.11 :format;
+        %tmp.13 = "%.1f";
+        %tmp.14 = invoke %tmp.11 %tmp.12(%tmp.13);
+        %tmp.15 = " km/h";
+        %tmp.16 = add %tmp.14 %tmp.15;
+        ret %tmp.16;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_196_64_198_8_stop:
+        goto @C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_196_8_200_8_if_end;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_196_8_200_8_if_else_false:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_198_15_200_8_start:
+[ "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc" 199 12 ]
+        %tmp.17 = lgetv %speed;
+        symbol [ speed %tmp.17 199 20 25 ];
+        %tmp.18 = 2.23694;
+        %tmp.19 = mul %tmp.17 %tmp.18;
+        symbol [ format %tmp.20 199 37 43 ];
+        %tmp.20 = getv function %tmp.19 :format;
+        %tmp.21 = "%.1f";
+        %tmp.22 = invoke %tmp.19 %tmp.20(%tmp.21);
+        %tmp.23 = " mph";
+        %tmp.24 = add %tmp.22 %tmp.23;
+        ret %tmp.24;
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_198_15_200_8_stop:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_196_8_200_8_if_end:
+C__git_garmin_speed_simulator_source_ui_SpeedSimulatorView_mc_193_40_201_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\source\ui\SpeedSimulatorView.mc"; @line = 1; ]
+<init> {
+}

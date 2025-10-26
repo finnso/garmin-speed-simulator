@@ -1,0 +1,43 @@
+[ @file = "C:\git\garmin-speed-simulator\source\physics\SpeedSmoother.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Lang,1,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\source\physics\SpeedSmoother.mc"; @line = 2; @symbol_usingdef<0> = [PhysicsConstants,2,6,22]; ]
+using PhysicsConstants;
+[ @file = "C:\git\garmin-speed-simulator\source\physics\SpeedSmoother.mc"; @line = 4; @symbol_classdef = [SpeedSmoother,4,6,19]; ]
+class SpeedSmoother {
+    [ @file = "C:\git\garmin-speed-simulator\source\physics\SpeedSmoother.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\physics\SpeedSmoother.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\physics\SpeedSmoother.mc"; @line = 8; @symbol_functiondef = [smoothSpeed,8,20,31]; @symbol_param<0> = [currentSpeed,8,32,44]; @symbol_param<1> = [newSpeed,8,46,54]; ]
+    static
+    function smoothSpeed(currentSpeed, newSpeed) {
+C__git_garmin_speed_simulator_source_physics_SpeedSmoother_mc_8_56_11_4_start:
+[ "C:\git\garmin-speed-simulator\source\physics\SpeedSmoother.mc" 9 8 ]
+        %tmp.1 = lgetv %currentSpeed;
+        symbol [ currentSpeed %tmp.1 9 16 28 ];
+        symbol [ PhysicsConstants %tmp.2 9 31 47 ];
+        %tmp.2 = getm $.PhysicsConstants;
+        symbol [ SMOOTHING_FACTOR_OLD %tmp.3 9 48 68 ];
+        %tmp.3 = getv %tmp.2 :SMOOTHING_FACTOR_OLD;
+        %tmp.4 = mul %tmp.1 %tmp.3;
+        %tmp.5 = lgetv %newSpeed;
+        symbol [ newSpeed %tmp.5 10 16 24 ];
+        symbol [ PhysicsConstants %tmp.6 10 27 43 ];
+        %tmp.6 = getm $.PhysicsConstants;
+        symbol [ SMOOTHING_FACTOR_NEW %tmp.7 10 44 64 ];
+        %tmp.7 = getv %tmp.6 :SMOOTHING_FACTOR_NEW;
+        %tmp.8 = mul %tmp.5 %tmp.7;
+        %tmp.9 = add %tmp.4 %tmp.8;
+        symbol [ toFloat %tmp.10 10 66 73 ];
+        %tmp.10 = getv function %tmp.9 :toFloat;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        ret %tmp.11;
+C__git_garmin_speed_simulator_source_physics_SpeedSmoother_mc_8_56_11_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\source\physics\SpeedSmoother.mc"; @line = 1; ]
+<init> {
+}

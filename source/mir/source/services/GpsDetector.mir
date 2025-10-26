@@ -1,0 +1,116 @@
+[ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Lang,1,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Activity,2,13,21]; ]
+using Toybox.Activity;
+[ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 4; @symbol_classdef = [GpsDetector,4,6,17]; ]
+class GpsDetector {
+    [ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 5; @position = 16; @symbol_vardef = [lastGpsState,5,16,28]; ]
+    private
+    var lastGpsState;
+    [ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 7; @symbol_functiondef = [initialize,7,13,23]; ]
+    function initialize() as Void {
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_7_26_9_4_start:
+[ "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc" 8 8 ]
+        %tmp.1 = false;
+        symbol [ lastGpsState ? 8 8 20 ];
+        putv self :lastGpsState %tmp.1;
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_7_26_9_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 13; @symbol_functiondef = [isGpsActive,13,13,24]; @symbol_param<0> = [info,13,25,29]; ]
+    function isGpsActive(info) {
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_13_31_21_4_start:
+[ "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc" 14 8 ]
+        [ "C__git_garmin_speed_simulator_source_services_GpsDetector_mc_13_31_21_4_start" "C__git_garmin_speed_simulator_source_services_GpsDetector_mc_13_31_21_4_stop" ]
+        %isGpsEnabled.1 = local;
+        symbol [ isGpsEnabled %isGpsEnabled.1 14 12 24 ];
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_14_27_15_84_begin:
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_14_28_14_67_begin:
+        %tmp.1 = lgetv %info;
+        symbol [ info %tmp.1 14 28 32 ];
+        %tmp.3 = const :position;
+        symbol [ position %tmp.3 14 38 46 const ];
+        %tmp.4 = canhazplz %tmp.1 %tmp.3;
+        %tmp.5 = dup %tmp.4;
+        bf %tmp.5 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_14_50_14_67_end;
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_14_50_14_67_true:
+        %tmp.6 = lgetv %info;
+        symbol [ info %tmp.6 14 50 54 ];
+        %tmp.7 = as %tmp.6 { (interface { var position; }) };
+        symbol [ position %tmp.8 14 55 63 ];
+        %tmp.8 = getv %tmp.7 :position;
+        %tmp.9 = null;
+        %tmp.10 = ne %tmp.8 %tmp.9;
+        %tmp.11 = and %tmp.4 %tmp.10;
+        push %tmp.11;
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_14_50_14_67_end:
+        %tmp.12 = phi [%tmp.5 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_14_28_14_67_begin] [%tmp.11 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_14_50_14_67_true] [%tmp.12 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_14_50_14_67_end];
+        %tmp.13 = dup %tmp.12;
+        bt %tmp.13 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_26_15_84_end;
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_26_15_84_false:
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_27_15_80_begin:
+        %tmp.14 = lgetv %info;
+        symbol [ info %tmp.14 15 27 31 ];
+        %tmp.16 = const :currentLocation;
+        symbol [ currentLocation %tmp.16 15 37 52 const ];
+        %tmp.17 = canhazplz %tmp.14 %tmp.16;
+        %tmp.18 = dup %tmp.17;
+        bf %tmp.18 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_56_15_80_end;
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_56_15_80_true:
+        %tmp.19 = lgetv %info;
+        symbol [ info %tmp.19 15 56 60 ];
+        %tmp.20 = as %tmp.19 { (interface { var currentLocation; }) };
+        symbol [ currentLocation %tmp.21 15 61 76 ];
+        %tmp.21 = getv %tmp.20 :currentLocation;
+        %tmp.22 = null;
+        %tmp.23 = ne %tmp.21 %tmp.22;
+        %tmp.24 = and %tmp.17 %tmp.23;
+        push %tmp.24;
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_56_15_80_end:
+        %tmp.25 = phi [%tmp.18 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_27_15_80_begin] [%tmp.24 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_56_15_80_true] [%tmp.25 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_56_15_80_end];
+        %tmp.26 = or %tmp.12 %tmp.25;
+        push %tmp.26;
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_26_15_84_end:
+        %tmp.27 = phi [%tmp.13 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_14_27_15_84_begin] [%tmp.26 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_26_15_84_false] [%tmp.27 @C__git_garmin_speed_simulator_source_services_GpsDetector_mc_15_26_15_84_end];
+        lputv %isGpsEnabled.1 %tmp.27;
+        symbol [ isGpsEnabled %isGpsEnabled.1 14 12 24 ];
+[ "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc" 17 8 ]
+        %tmp.28 = lgetv %isGpsEnabled.1;
+        symbol [ isGpsEnabled %tmp.28 17 23 35 ];
+        symbol [ lastGpsState ? 17 8 20 ];
+        putv self :lastGpsState %tmp.28;
+[ "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc" 18 8 ]
+        symbol [ Logger %tmp.30 18 8 14 ];
+        %tmp.30 = getv ? :Logger;
+        symbol [ debug %tmp.31 18 15 20 ];
+        %tmp.31 = getv function %tmp.30 :debug;
+        %tmp.32 = "GPS Status - Enabled: ";
+        %tmp.33 = lgetv %isGpsEnabled.1;
+        symbol [ isGpsEnabled %tmp.33 18 48 60 ];
+        %tmp.34 = add %tmp.32 %tmp.33;
+        invoke %tmp.30 %tmp.31(%tmp.34);
+[ "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc" 20 8 ]
+        %tmp.35 = lgetv %isGpsEnabled.1;
+        symbol [ isGpsEnabled %tmp.35 20 15 27 ];
+        ret %tmp.35;
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_13_31_21_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 23; @symbol_functiondef = [getLastGpsState,23,13,28]; ]
+    function getLastGpsState() {
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_23_31_25_4_start:
+[ "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc" 24 8 ]
+        symbol [ lastGpsState %tmp.2 24 15 27 ];
+        %tmp.2 = getv ? :lastGpsState;
+        ret %tmp.2;
+C__git_garmin_speed_simulator_source_services_GpsDetector_mc_23_31_25_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\source\services\GpsDetector.mc"; @line = 1; ]
+<init> {
+}

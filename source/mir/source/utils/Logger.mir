@@ -1,0 +1,38 @@
+[ @file = "C:\git\garmin-speed-simulator\source\utils\Logger.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [System,1,13,19]; ]
+using Toybox.System;
+[ @file = "C:\git\garmin-speed-simulator\source\utils\Logger.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Lang,2,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\source\utils\Logger.mc"; @line = 4; @symbol_moduledef = [Logger,4,7,13]; ]
+module Logger {
+    [ @file = "C:\git\garmin-speed-simulator\source\utils\Logger.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\utils\Logger.mc"; @line = 7; @position = 10; @symbol_constdef = [DEBUG,7,10,15]; ]
+    const DEBUG = true;
+    [ @file = "C:\git\garmin-speed-simulator\source\utils\Logger.mc"; @line = 10; @symbol_functiondef = [debug,10,13,18]; @symbol_param<0> = [message,10,19,26]; ]
+    function debug(message) {
+C__git_garmin_speed_simulator_source_utils_Logger_mc_10_28_14_4_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Logger.mc" 11 8 ]
+C__git_garmin_speed_simulator_source_utils_Logger_mc_11_8_13_8_if_stmt:
+        symbol [ DEBUG %tmp.2 11 12 17 ];
+        %tmp.2 = getv ? :DEBUG;
+        bf %tmp.2 @C__git_garmin_speed_simulator_source_utils_Logger_mc_11_8_13_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Logger_mc_11_8_13_8_if_true:
+C__git_garmin_speed_simulator_source_utils_Logger_mc_11_19_13_8_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Logger.mc" 12 12 ]
+        symbol [ System %tmp.3 12 12 18 ];
+        %tmp.3 = getm $.Toybox.System;
+        symbol [ println %tmp.4 12 19 26 ];
+        %tmp.4 = getv function %tmp.3 :println;
+        %tmp.5 = lgetv %message;
+        symbol [ message %tmp.5 12 27 34 ];
+        invoke %tmp.3 %tmp.4(%tmp.5);
+C__git_garmin_speed_simulator_source_utils_Logger_mc_11_19_13_8_stop:
+        goto @C__git_garmin_speed_simulator_source_utils_Logger_mc_11_8_13_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Logger_mc_11_8_13_8_if_end:
+C__git_garmin_speed_simulator_source_utils_Logger_mc_10_28_14_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\source\utils\Logger.mc"; @line = 1; ]
+<init> {
+}

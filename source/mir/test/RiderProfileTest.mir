@@ -1,0 +1,440 @@
+[ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Test,1,13,17]; ]
+using Toybox.Test;
+[ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Lang,2,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 5; test = true; @symbol_classdef = [RiderProfileTest,5,6,22]; ]
+class RiderProfileTest {
+    [ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 9; test = true; @symbol_functiondef = [testTotalMass,9,13,26]; @symbol_param<0> = [logger,9,27,33]; ]
+    function testTotalMass(logger) {
+C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_start:
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 10 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_stop" ]
+        %bikeProfile.1 = local;
+        symbol [ bikeProfile %bikeProfile.1 10 12 23 ];
+        symbol [ BikeProfile %tmp.2 10 26 37 ];
+        %tmp.2 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.3 10 38 52 ];
+        %tmp.3 = getv function %tmp.2 :getBikeProfile;
+        %tmp.4 = "road";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %bikeProfile.1 %tmp.5;
+        symbol [ bikeProfile %bikeProfile.1 10 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 11 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_stop" ]
+        %wheelsetFactor.2 = local;
+        symbol [ wheelsetFactor %wheelsetFactor.2 11 12 26 ];
+        symbol [ BikeProfile %tmp.7 11 29 40 ];
+        %tmp.7 = getv ? :BikeProfile;
+        symbol [ getWheelsetFactor %tmp.8 11 41 58 ];
+        %tmp.8 = getv function %tmp.7 :getWheelsetFactor;
+        %tmp.9 = "medium";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %wheelsetFactor.2 %tmp.10;
+        symbol [ wheelsetFactor %wheelsetFactor.2 11 12 26 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 13 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_stop" ]
+        %riderProfile.3 = local;
+        symbol [ riderProfile %riderProfile.3 13 12 24 ];
+        symbol [ RiderProfile %tmp.14 13 31 43 ];
+        %tmp.14 = getv ? :RiderProfile;
+        %tmp.15 = 75.0;
+        %tmp.16 = 175.0;
+        %tmp.17 = 8.0;
+        %tmp.18 = lgetv %bikeProfile.1;
+        symbol [ bikeProfile %tmp.18 13 62 73 ];
+        %tmp.19 = lgetv %wheelsetFactor.2;
+        symbol [ wheelsetFactor %tmp.19 13 75 89 ];
+        %tmp.11 = newc %tmp.14 (%tmp.15, %tmp.16, %tmp.17, %tmp.18, %tmp.19);
+        lputv %riderProfile.3 %tmp.11;
+        symbol [ riderProfile %riderProfile.3 13 12 24 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 15 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_stop" ]
+        %totalMass.4 = local;
+        symbol [ totalMass %totalMass.4 15 12 21 ];
+        %tmp.20 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.20 15 24 36 ];
+        symbol [ getTotalMass %tmp.21 15 37 49 ];
+        %tmp.21 = getv function %tmp.20 :getTotalMass;
+        %tmp.22 = invoke %tmp.20 %tmp.21();
+        lputv %totalMass.4 %tmp.22;
+        symbol [ totalMass %totalMass.4 15 12 21 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 18 8 ]
+        symbol [ Test %tmp.23 18 8 12 ];
+        %tmp.23 = getm $.Toybox.Test;
+        symbol [ assertEqual %tmp.24 18 13 24 ];
+        %tmp.24 = getv function %tmp.23 :assertEqual;
+        %tmp.25 = lgetv %totalMass.4;
+        symbol [ totalMass %tmp.25 18 25 34 ];
+        %tmp.26 = 83.0;
+        invoke %tmp.23 %tmp.24(%tmp.25, %tmp.26);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 20 8 ]
+        %tmp.27 = lgetv %logger;
+        symbol [ logger %tmp.27 20 8 14 ];
+        symbol [ debug %tmp.28 20 15 20 ];
+        %tmp.28 = getv function %tmp.27 :debug;
+        %tmp.29 = "Total mass: ";
+        %tmp.30 = lgetv %totalMass.4;
+        symbol [ totalMass %tmp.30 20 38 47 ];
+        %tmp.31 = add %tmp.29 %tmp.30;
+        %tmp.32 = " kg";
+        %tmp.33 = add %tmp.31 %tmp.32;
+        invoke %tmp.27 %tmp.28(%tmp.33);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 22 8 ]
+        %tmp.34 = true;
+        ret %tmp.34;
+C__git_garmin_speed_simulator_test_RiderProfileTest_mc_9_35_23_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 27; test = true; @symbol_functiondef = [testFrontalArea,27,13,28]; @symbol_param<0> = [logger,27,29,35]; ]
+    function testFrontalArea(logger) {
+C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_start:
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 28 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_stop" ]
+        %bikeProfile.1 = local;
+        symbol [ bikeProfile %bikeProfile.1 28 12 23 ];
+        symbol [ BikeProfile %tmp.2 28 26 37 ];
+        %tmp.2 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.3 28 38 52 ];
+        %tmp.3 = getv function %tmp.2 :getBikeProfile;
+        %tmp.4 = "road";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %bikeProfile.1 %tmp.5;
+        symbol [ bikeProfile %bikeProfile.1 28 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 29 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_stop" ]
+        %wheelsetFactor.2 = local;
+        symbol [ wheelsetFactor %wheelsetFactor.2 29 12 26 ];
+        symbol [ BikeProfile %tmp.7 29 29 40 ];
+        %tmp.7 = getv ? :BikeProfile;
+        symbol [ getWheelsetFactor %tmp.8 29 41 58 ];
+        %tmp.8 = getv function %tmp.7 :getWheelsetFactor;
+        %tmp.9 = "medium";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %wheelsetFactor.2 %tmp.10;
+        symbol [ wheelsetFactor %wheelsetFactor.2 29 12 26 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 31 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_stop" ]
+        %riderProfile.3 = local;
+        symbol [ riderProfile %riderProfile.3 31 12 24 ];
+        symbol [ RiderProfile %tmp.14 31 31 43 ];
+        %tmp.14 = getv ? :RiderProfile;
+        %tmp.15 = 75.0;
+        %tmp.16 = 175.0;
+        %tmp.17 = 8.0;
+        %tmp.18 = lgetv %bikeProfile.1;
+        symbol [ bikeProfile %tmp.18 31 62 73 ];
+        %tmp.19 = lgetv %wheelsetFactor.2;
+        symbol [ wheelsetFactor %tmp.19 31 75 89 ];
+        %tmp.11 = newc %tmp.14 (%tmp.15, %tmp.16, %tmp.17, %tmp.18, %tmp.19);
+        lputv %riderProfile.3 %tmp.11;
+        symbol [ riderProfile %riderProfile.3 31 12 24 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 33 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_stop" ]
+        %frontalArea.4 = local;
+        symbol [ frontalArea %frontalArea.4 33 12 23 ];
+        %tmp.20 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.20 33 26 38 ];
+        symbol [ getFrontalArea %tmp.21 33 39 53 ];
+        %tmp.21 = getv function %tmp.20 :getFrontalArea;
+        %tmp.22 = invoke %tmp.20 %tmp.21();
+        lputv %frontalArea.4 %tmp.22;
+        symbol [ frontalArea %frontalArea.4 33 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 36 8 ]
+        symbol [ Test %tmp.23 36 8 12 ];
+        %tmp.23 = getm $.Toybox.Test;
+        symbol [ assert %tmp.24 36 13 19 ];
+        %tmp.24 = getv function %tmp.23 :assert;
+        %tmp.25 = lgetv %frontalArea.4;
+        symbol [ frontalArea %tmp.25 36 20 31 ];
+        %tmp.26 = 0.3;
+        %tmp.27 = gt %tmp.25 %tmp.26;
+        invoke %tmp.23 %tmp.24(%tmp.27);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 37 8 ]
+        symbol [ Test %tmp.28 37 8 12 ];
+        %tmp.28 = getm $.Toybox.Test;
+        symbol [ assert %tmp.29 37 13 19 ];
+        %tmp.29 = getv function %tmp.28 :assert;
+        %tmp.30 = lgetv %frontalArea.4;
+        symbol [ frontalArea %tmp.30 37 20 31 ];
+        %tmp.31 = 0.5;
+        %tmp.32 = lt %tmp.30 %tmp.31;
+        invoke %tmp.28 %tmp.29(%tmp.32);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 39 8 ]
+        %tmp.33 = lgetv %logger;
+        symbol [ logger %tmp.33 39 8 14 ];
+        symbol [ debug %tmp.34 39 15 20 ];
+        %tmp.34 = getv function %tmp.33 :debug;
+        %tmp.35 = "Frontal area: ";
+        %tmp.36 = lgetv %frontalArea.4;
+        symbol [ frontalArea %tmp.36 39 40 51 ];
+        %tmp.37 = add %tmp.35 %tmp.36;
+        %tmp.38 = " m²";
+        %tmp.39 = add %tmp.37 %tmp.38;
+        invoke %tmp.33 %tmp.34(%tmp.39);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 41 8 ]
+        %tmp.40 = true;
+        ret %tmp.40;
+C__git_garmin_speed_simulator_test_RiderProfileTest_mc_27_37_42_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 46; test = true; @symbol_functiondef = [testFrontalAreaByBikeType,46,13,38]; @symbol_param<0> = [logger,46,39,45]; ]
+    function testFrontalAreaByBikeType(logger) {
+C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_start:
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 47 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_stop" ]
+        %roadProfile.1 = local;
+        symbol [ roadProfile %roadProfile.1 47 12 23 ];
+        symbol [ BikeProfile %tmp.2 47 26 37 ];
+        %tmp.2 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.3 47 38 52 ];
+        %tmp.3 = getv function %tmp.2 :getBikeProfile;
+        %tmp.4 = "road";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %roadProfile.1 %tmp.5;
+        symbol [ roadProfile %roadProfile.1 47 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 48 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_stop" ]
+        %ttProfile.2 = local;
+        symbol [ ttProfile %ttProfile.2 48 12 21 ];
+        symbol [ BikeProfile %tmp.7 48 24 35 ];
+        %tmp.7 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.8 48 36 50 ];
+        %tmp.8 = getv function %tmp.7 :getBikeProfile;
+        %tmp.9 = "tt";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %ttProfile.2 %tmp.10;
+        symbol [ ttProfile %ttProfile.2 48 12 21 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 49 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_stop" ]
+        %wheelsetFactor.3 = local;
+        symbol [ wheelsetFactor %wheelsetFactor.3 49 12 26 ];
+        symbol [ BikeProfile %tmp.12 49 29 40 ];
+        %tmp.12 = getv ? :BikeProfile;
+        symbol [ getWheelsetFactor %tmp.13 49 41 58 ];
+        %tmp.13 = getv function %tmp.12 :getWheelsetFactor;
+        %tmp.14 = "medium";
+        %tmp.15 = invoke %tmp.12 %tmp.13(%tmp.14);
+        lputv %wheelsetFactor.3 %tmp.15;
+        symbol [ wheelsetFactor %wheelsetFactor.3 49 12 26 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 51 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_stop" ]
+        %riderRoad.4 = local;
+        symbol [ riderRoad %riderRoad.4 51 12 21 ];
+        symbol [ RiderProfile %tmp.19 51 28 40 ];
+        %tmp.19 = getv ? :RiderProfile;
+        %tmp.20 = 75.0;
+        %tmp.21 = 175.0;
+        %tmp.22 = 8.0;
+        %tmp.23 = lgetv %roadProfile.1;
+        symbol [ roadProfile %tmp.23 51 59 70 ];
+        %tmp.24 = lgetv %wheelsetFactor.3;
+        symbol [ wheelsetFactor %tmp.24 51 72 86 ];
+        %tmp.16 = newc %tmp.19 (%tmp.20, %tmp.21, %tmp.22, %tmp.23, %tmp.24);
+        lputv %riderRoad.4 %tmp.16;
+        symbol [ riderRoad %riderRoad.4 51 12 21 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 52 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_stop" ]
+        %riderTT.5 = local;
+        symbol [ riderTT %riderTT.5 52 12 19 ];
+        symbol [ RiderProfile %tmp.28 52 26 38 ];
+        %tmp.28 = getv ? :RiderProfile;
+        %tmp.29 = 75.0;
+        %tmp.30 = 175.0;
+        %tmp.31 = 8.0;
+        %tmp.32 = lgetv %ttProfile.2;
+        symbol [ ttProfile %tmp.32 52 57 66 ];
+        %tmp.33 = lgetv %wheelsetFactor.3;
+        symbol [ wheelsetFactor %tmp.33 52 68 82 ];
+        %tmp.25 = newc %tmp.28 (%tmp.29, %tmp.30, %tmp.31, %tmp.32, %tmp.33);
+        lputv %riderTT.5 %tmp.25;
+        symbol [ riderTT %riderTT.5 52 12 19 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 54 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_stop" ]
+        %areaRoad.6 = local;
+        symbol [ areaRoad %areaRoad.6 54 12 20 ];
+        %tmp.34 = lgetv %riderRoad.4;
+        symbol [ riderRoad %tmp.34 54 23 32 ];
+        symbol [ getFrontalArea %tmp.35 54 33 47 ];
+        %tmp.35 = getv function %tmp.34 :getFrontalArea;
+        %tmp.36 = invoke %tmp.34 %tmp.35();
+        lputv %areaRoad.6 %tmp.36;
+        symbol [ areaRoad %areaRoad.6 54 12 20 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 55 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_stop" ]
+        %areaTT.7 = local;
+        symbol [ areaTT %areaTT.7 55 12 18 ];
+        %tmp.37 = lgetv %riderTT.5;
+        symbol [ riderTT %tmp.37 55 21 28 ];
+        symbol [ getFrontalArea %tmp.38 55 29 43 ];
+        %tmp.38 = getv function %tmp.37 :getFrontalArea;
+        %tmp.39 = invoke %tmp.37 %tmp.38();
+        lputv %areaTT.7 %tmp.39;
+        symbol [ areaTT %areaTT.7 55 12 18 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 58 8 ]
+        symbol [ Test %tmp.40 58 8 12 ];
+        %tmp.40 = getm $.Toybox.Test;
+        symbol [ assert %tmp.41 58 13 19 ];
+        %tmp.41 = getv function %tmp.40 :assert;
+        %tmp.42 = lgetv %areaTT.7;
+        symbol [ areaTT %tmp.42 58 20 26 ];
+        %tmp.43 = lgetv %areaRoad.6;
+        symbol [ areaRoad %tmp.43 58 29 37 ];
+        %tmp.44 = lt %tmp.42 %tmp.43;
+        invoke %tmp.40 %tmp.41(%tmp.44);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 60 8 ]
+        %tmp.45 = lgetv %logger;
+        symbol [ logger %tmp.45 60 8 14 ];
+        symbol [ debug %tmp.46 60 15 20 ];
+        %tmp.46 = getv function %tmp.45 :debug;
+        %tmp.47 = "Road frontal area: ";
+        %tmp.48 = lgetv %areaRoad.6;
+        symbol [ areaRoad %tmp.48 60 45 53 ];
+        %tmp.49 = add %tmp.47 %tmp.48;
+        %tmp.50 = " m²";
+        %tmp.51 = add %tmp.49 %tmp.50;
+        invoke %tmp.45 %tmp.46(%tmp.51);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 61 8 ]
+        %tmp.52 = lgetv %logger;
+        symbol [ logger %tmp.52 61 8 14 ];
+        symbol [ debug %tmp.53 61 15 20 ];
+        %tmp.53 = getv function %tmp.52 :debug;
+        %tmp.54 = "TT frontal area: ";
+        %tmp.55 = lgetv %areaTT.7;
+        symbol [ areaTT %tmp.55 61 43 49 ];
+        %tmp.56 = add %tmp.54 %tmp.55;
+        %tmp.57 = " m²";
+        %tmp.58 = add %tmp.56 %tmp.57;
+        invoke %tmp.52 %tmp.53(%tmp.58);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 63 8 ]
+        %tmp.59 = true;
+        ret %tmp.59;
+C__git_garmin_speed_simulator_test_RiderProfileTest_mc_46_47_64_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 68; test = true; @symbol_functiondef = [testCachedValues,68,13,29]; @symbol_param<0> = [logger,68,30,36]; ]
+    function testCachedValues(logger) {
+C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_start:
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 69 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_stop" ]
+        %bikeProfile.1 = local;
+        symbol [ bikeProfile %bikeProfile.1 69 12 23 ];
+        symbol [ BikeProfile %tmp.2 69 26 37 ];
+        %tmp.2 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.3 69 38 52 ];
+        %tmp.3 = getv function %tmp.2 :getBikeProfile;
+        %tmp.4 = "road";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %bikeProfile.1 %tmp.5;
+        symbol [ bikeProfile %bikeProfile.1 69 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 70 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_stop" ]
+        %wheelsetFactor.2 = local;
+        symbol [ wheelsetFactor %wheelsetFactor.2 70 12 26 ];
+        symbol [ BikeProfile %tmp.7 70 29 40 ];
+        %tmp.7 = getv ? :BikeProfile;
+        symbol [ getWheelsetFactor %tmp.8 70 41 58 ];
+        %tmp.8 = getv function %tmp.7 :getWheelsetFactor;
+        %tmp.9 = "medium";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %wheelsetFactor.2 %tmp.10;
+        symbol [ wheelsetFactor %wheelsetFactor.2 70 12 26 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 72 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_stop" ]
+        %riderProfile.3 = local;
+        symbol [ riderProfile %riderProfile.3 72 12 24 ];
+        symbol [ RiderProfile %tmp.14 72 31 43 ];
+        %tmp.14 = getv ? :RiderProfile;
+        %tmp.15 = 75.0;
+        %tmp.16 = 175.0;
+        %tmp.17 = 8.0;
+        %tmp.18 = lgetv %bikeProfile.1;
+        symbol [ bikeProfile %tmp.18 72 62 73 ];
+        %tmp.19 = lgetv %wheelsetFactor.2;
+        symbol [ wheelsetFactor %tmp.19 72 75 89 ];
+        %tmp.11 = newc %tmp.14 (%tmp.15, %tmp.16, %tmp.17, %tmp.18, %tmp.19);
+        lputv %riderProfile.3 %tmp.11;
+        symbol [ riderProfile %riderProfile.3 72 12 24 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 75 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_stop" ]
+        %mass1.4 = local;
+        symbol [ mass1 %mass1.4 75 12 17 ];
+        %tmp.20 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.20 75 20 32 ];
+        symbol [ getTotalMass %tmp.21 75 33 45 ];
+        %tmp.21 = getv function %tmp.20 :getTotalMass;
+        %tmp.22 = invoke %tmp.20 %tmp.21();
+        lputv %mass1.4 %tmp.22;
+        symbol [ mass1 %mass1.4 75 12 17 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 76 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_stop" ]
+        %mass2.5 = local;
+        symbol [ mass2 %mass2.5 76 12 17 ];
+        %tmp.23 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.23 76 20 32 ];
+        symbol [ getTotalMass %tmp.24 76 33 45 ];
+        %tmp.24 = getv function %tmp.23 :getTotalMass;
+        %tmp.25 = invoke %tmp.23 %tmp.24();
+        lputv %mass2.5 %tmp.25;
+        symbol [ mass2 %mass2.5 76 12 17 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 77 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_stop" ]
+        %area1.6 = local;
+        symbol [ area1 %area1.6 77 12 17 ];
+        %tmp.26 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.26 77 20 32 ];
+        symbol [ getFrontalArea %tmp.27 77 33 47 ];
+        %tmp.27 = getv function %tmp.26 :getFrontalArea;
+        %tmp.28 = invoke %tmp.26 %tmp.27();
+        lputv %area1.6 %tmp.28;
+        symbol [ area1 %area1.6 77 12 17 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 78 8 ]
+        [ "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_start" "C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_stop" ]
+        %area2.7 = local;
+        symbol [ area2 %area2.7 78 12 17 ];
+        %tmp.29 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.29 78 20 32 ];
+        symbol [ getFrontalArea %tmp.30 78 33 47 ];
+        %tmp.30 = getv function %tmp.29 :getFrontalArea;
+        %tmp.31 = invoke %tmp.29 %tmp.30();
+        lputv %area2.7 %tmp.31;
+        symbol [ area2 %area2.7 78 12 17 ];
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 80 8 ]
+        symbol [ Test %tmp.32 80 8 12 ];
+        %tmp.32 = getm $.Toybox.Test;
+        symbol [ assertEqual %tmp.33 80 13 24 ];
+        %tmp.33 = getv function %tmp.32 :assertEqual;
+        %tmp.34 = lgetv %mass1.4;
+        symbol [ mass1 %tmp.34 80 25 30 ];
+        %tmp.35 = lgetv %mass2.5;
+        symbol [ mass2 %tmp.35 80 32 37 ];
+        invoke %tmp.32 %tmp.33(%tmp.34, %tmp.35);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 81 8 ]
+        symbol [ Test %tmp.36 81 8 12 ];
+        %tmp.36 = getm $.Toybox.Test;
+        symbol [ assertEqual %tmp.37 81 13 24 ];
+        %tmp.37 = getv function %tmp.36 :assertEqual;
+        %tmp.38 = lgetv %area1.6;
+        symbol [ area1 %tmp.38 81 25 30 ];
+        %tmp.39 = lgetv %area2.7;
+        symbol [ area2 %tmp.39 81 32 37 ];
+        invoke %tmp.36 %tmp.37(%tmp.38, %tmp.39);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 83 8 ]
+        %tmp.40 = lgetv %logger;
+        symbol [ logger %tmp.40 83 8 14 ];
+        symbol [ debug %tmp.41 83 15 20 ];
+        %tmp.41 = getv function %tmp.40 :debug;
+        %tmp.42 = "Cached values returned correctly";
+        invoke %tmp.40 %tmp.41(%tmp.42);
+[ "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc" 85 8 ]
+        %tmp.43 = true;
+        ret %tmp.43;
+C__git_garmin_speed_simulator_test_RiderProfileTest_mc_68_38_86_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\test\RiderProfileTest.mc"; @line = 1; ]
+<init> {
+}

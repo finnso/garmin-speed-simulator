@@ -1,0 +1,220 @@
+[ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Lang,1,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 3; @symbol_classdef = [BikeProfile,3,6,17]; ]
+class BikeProfile {
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 3; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 3; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 4; @position = 8; @symbol_vardef = [dragCoefficient,4,8,23]; ]
+    var dragCoefficient;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 5; @position = 8; @symbol_vardef = [wheelRadius,5,8,19]; ]
+    var wheelRadius;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 6; @position = 8; @symbol_vardef = [efficiency,6,8,18]; ]
+    var efficiency;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 7; @position = 8; @symbol_vardef = [bikeType,7,8,16]; ]
+    var bikeType;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 10; @position = 23; @symbol_vardef = [roadProfile,10,23,34]; ]
+    private static
+    var roadProfile = null;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 11; @position = 23; @symbol_vardef = [ttProfile,11,23,32]; ]
+    private static
+    var ttProfile = null;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 12; @position = 23; @symbol_vardef = [mtbProfile,12,23,33]; ]
+    private static
+    var mtbProfile = null;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 14; @symbol_functiondef = [initialize,14,13,23]; @symbol_param<0> = [type,14,24,28]; @symbol_param<1> = [dragCoef,14,30,38]; @symbol_param<2> = [wheelRad,14,40,48]; @symbol_param<3> = [eff,14,50,53]; ]
+    function initialize(type, dragCoef, wheelRad, eff) as Void {
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_14_55_19_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 15 8 ]
+        %tmp.1 = lgetv %type;
+        symbol [ type %tmp.1 15 19 23 ];
+        symbol [ bikeType ? 15 8 16 ];
+        putv self :bikeType %tmp.1;
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 16 8 ]
+        %tmp.2 = lgetv %dragCoef;
+        symbol [ dragCoef %tmp.2 16 26 34 ];
+        symbol [ dragCoefficient ? 16 8 23 ];
+        putv self :dragCoefficient %tmp.2;
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 17 8 ]
+        %tmp.3 = lgetv %wheelRad;
+        symbol [ wheelRad %tmp.3 17 22 30 ];
+        symbol [ wheelRadius ? 17 8 19 ];
+        putv self :wheelRadius %tmp.3;
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 18 8 ]
+        %tmp.4 = lgetv %eff;
+        symbol [ eff %tmp.4 18 21 24 ];
+        symbol [ efficiency ? 18 8 18 ];
+        putv self :efficiency %tmp.4;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_14_55_19_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 22; @symbol_functiondef = [getBikeProfile,22,20,34]; @symbol_param<0> = [bikeType,22,35,43]; ]
+    static
+    function getBikeProfile(bikeType) {
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_22_45_40_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 23 8 ]
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_23_8_39_8_if_stmt:
+        %tmp.1 = lgetv %bikeType;
+        symbol [ bikeType %tmp.1 23 12 20 ];
+        symbol [ equals %tmp.2 23 21 27 ];
+        %tmp.2 = getv function %tmp.1 :equals;
+        %tmp.3 = "tt";
+        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+        bf %tmp.4 @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_23_8_39_8_if_false;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_23_8_39_8_if_true:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_23_35_28_8_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 24 12 ]
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_24_12_26_12_if_stmt:
+        symbol [ ttProfile %tmp.6 24 16 25 ];
+        %tmp.6 = getv ? :ttProfile;
+        %tmp.7 = null;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        bf %tmp.8 @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_24_12_26_12_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_24_12_26_12_if_true:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_24_35_26_12_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 25 16 ]
+        symbol [ BikeProfile %tmp.12 25 32 43 ];
+        %tmp.12 = getv ? :BikeProfile;
+        %tmp.13 = "tt";
+        %tmp.14 = 0.6;
+        %tmp.15 = 0.311;
+        %tmp.16 = 0.95;
+        %tmp.9 = newc %tmp.12 (%tmp.13, %tmp.14, %tmp.15, %tmp.16);
+        symbol [ ttProfile ? 25 16 25 ];
+        putv self :ttProfile %tmp.9;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_24_35_26_12_stop:
+        goto @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_24_12_26_12_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_24_12_26_12_if_end:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 27 12 ]
+        symbol [ ttProfile %tmp.18 27 19 28 ];
+        %tmp.18 = getv ? :ttProfile;
+        ret %tmp.18;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_23_35_28_8_stop:
+        goto @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_23_8_39_8_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_23_8_39_8_if_false:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 28 15 ]
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_28_15_39_8_if_stmt:
+        %tmp.19 = lgetv %bikeType;
+        symbol [ bikeType %tmp.19 28 19 27 ];
+        symbol [ equals %tmp.20 28 28 34 ];
+        %tmp.20 = getv function %tmp.19 :equals;
+        %tmp.21 = "mtb";
+        %tmp.22 = invoke %tmp.19 %tmp.20(%tmp.21);
+        bf %tmp.22 @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_28_15_39_8_if_else_false;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_28_15_39_8_if_true:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_28_43_33_8_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 29 12 ]
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_29_12_31_12_if_stmt:
+        symbol [ mtbProfile %tmp.24 29 16 26 ];
+        %tmp.24 = getv ? :mtbProfile;
+        %tmp.25 = null;
+        %tmp.26 = eq %tmp.24 %tmp.25;
+        bf %tmp.26 @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_29_12_31_12_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_29_12_31_12_if_true:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_29_36_31_12_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 30 16 ]
+        symbol [ BikeProfile %tmp.30 30 33 44 ];
+        %tmp.30 = getv ? :BikeProfile;
+        %tmp.31 = "mtb";
+        %tmp.32 = 0.9;
+        %tmp.33 = 0.3429;
+        %tmp.34 = 0.93;
+        %tmp.27 = newc %tmp.30 (%tmp.31, %tmp.32, %tmp.33, %tmp.34);
+        symbol [ mtbProfile ? 30 16 26 ];
+        putv self :mtbProfile %tmp.27;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_29_36_31_12_stop:
+        goto @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_29_12_31_12_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_29_12_31_12_if_end:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 32 12 ]
+        symbol [ mtbProfile %tmp.36 32 19 29 ];
+        %tmp.36 = getv ? :mtbProfile;
+        ret %tmp.36;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_28_43_33_8_stop:
+        goto @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_28_15_39_8_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_28_15_39_8_if_else_false:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_33_15_39_8_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 35 12 ]
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_35_12_37_12_if_stmt:
+        symbol [ roadProfile %tmp.38 35 16 27 ];
+        %tmp.38 = getv ? :roadProfile;
+        %tmp.39 = null;
+        %tmp.40 = eq %tmp.38 %tmp.39;
+        bf %tmp.40 @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_35_12_37_12_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_35_12_37_12_if_true:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_35_37_37_12_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 36 16 ]
+        symbol [ BikeProfile %tmp.44 36 34 45 ];
+        %tmp.44 = getv ? :BikeProfile;
+        %tmp.45 = "road";
+        %tmp.46 = 0.7;
+        %tmp.47 = 0.311;
+        %tmp.48 = 0.95;
+        %tmp.41 = newc %tmp.44 (%tmp.45, %tmp.46, %tmp.47, %tmp.48);
+        symbol [ roadProfile ? 36 16 27 ];
+        putv self :roadProfile %tmp.41;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_35_37_37_12_stop:
+        goto @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_35_12_37_12_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_35_12_37_12_if_end:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 38 12 ]
+        symbol [ roadProfile %tmp.50 38 19 30 ];
+        %tmp.50 = getv ? :roadProfile;
+        ret %tmp.50;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_33_15_39_8_stop:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_28_15_39_8_if_end:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_23_8_39_8_if_end:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_22_45_40_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 43; @symbol_functiondef = [getWheelsetFactor,43,20,37]; @symbol_param<0> = [wheelsetType,43,38,50]; ]
+    static
+    function getWheelsetFactor(wheelsetType) {
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_43_52_51_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 44 8 ]
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_44_8_50_8_if_stmt:
+        %tmp.1 = lgetv %wheelsetType;
+        symbol [ wheelsetType %tmp.1 44 12 24 ];
+        symbol [ equals %tmp.2 44 25 31 ];
+        %tmp.2 = getv function %tmp.1 :equals;
+        %tmp.3 = "light";
+        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+        bf %tmp.4 @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_44_8_50_8_if_false;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_44_8_50_8_if_true:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_44_42_46_8_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 45 12 ]
+        %tmp.5 = 0.9;
+        ret %tmp.5;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_44_42_46_8_stop:
+        goto @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_44_8_50_8_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_44_8_50_8_if_false:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 46 15 ]
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_46_15_50_8_if_stmt:
+        %tmp.6 = lgetv %wheelsetType;
+        symbol [ wheelsetType %tmp.6 46 19 31 ];
+        symbol [ equals %tmp.7 46 32 38 ];
+        %tmp.7 = getv function %tmp.6 :equals;
+        %tmp.8 = "heavy";
+        %tmp.9 = invoke %tmp.6 %tmp.7(%tmp.8);
+        bf %tmp.9 @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_46_15_50_8_if_else_false;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_46_15_50_8_if_true:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_46_49_48_8_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 47 12 ]
+        %tmp.10 = 1.1;
+        ret %tmp.10;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_46_49_48_8_stop:
+        goto @C__git_garmin_speed_simulator_source_models_BikeProfile_mc_46_15_50_8_if_end;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_46_15_50_8_if_else_false:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_48_15_50_8_start:
+[ "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc" 49 12 ]
+        %tmp.11 = 1.0;
+        ret %tmp.11;
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_48_15_50_8_stop:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_46_15_50_8_if_end:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_44_8_50_8_if_end:
+C__git_garmin_speed_simulator_source_models_BikeProfile_mc_43_52_51_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\source\models\BikeProfile.mc"; @line = 1; ]
+<init> {
+}

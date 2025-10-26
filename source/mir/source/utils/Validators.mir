@@ -1,0 +1,239 @@
+[ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Lang,1,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 2; @symbol_usingdef<0> = [PhysicsConstants,2,6,22]; ]
+using PhysicsConstants;
+[ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 4; @symbol_classdef = [Validators,4,6,16]; ]
+class Validators {
+    [ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 7; @symbol_functiondef = [isValidPower,7,20,32]; @symbol_param<0> = [power,7,33,38]; ]
+    static
+    function isValidPower(power) {
+C__git_garmin_speed_simulator_source_utils_Validators_mc_7_40_12_4_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 8 8 ]
+C__git_garmin_speed_simulator_source_utils_Validators_mc_8_8_10_8_if_stmt:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_8_12_8_58_begin:
+        %tmp.1 = lgetv %power;
+        symbol [ power %tmp.1 8 12 17 ];
+        %tmp.2 = null;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bt %tmp.3 @C__git_garmin_speed_simulator_source_utils_Validators_mc_8_8_10_8_if_true;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_8_29_8_58_false:
+        %tmp.4 = lgetv %power;
+        symbol [ power %tmp.4 8 29 34 ];
+        %tmp.5 = as %tmp.4 { (!Null) };
+        symbol [ toString %tmp.6 8 35 43 ];
+        %tmp.6 = getv function %tmp.5 :toString;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        symbol [ equals %tmp.8 8 46 52 ];
+        %tmp.8 = getv function %tmp.7 :equals;
+        %tmp.9 = "NaN";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        push %tmp.10;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_8_29_8_58_end:
+        %tmp.11 = phi [%tmp.3 @C__git_garmin_speed_simulator_source_utils_Validators_mc_8_12_8_58_begin] [%tmp.10 @C__git_garmin_speed_simulator_source_utils_Validators_mc_8_29_8_58_false] [%tmp.11 @C__git_garmin_speed_simulator_source_utils_Validators_mc_8_29_8_58_end];
+        bf %tmp.11 @C__git_garmin_speed_simulator_source_utils_Validators_mc_8_8_10_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_8_8_10_8_if_true:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_8_61_10_8_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 9 12 ]
+        %tmp.12 = false;
+        ret %tmp.12;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_8_61_10_8_stop:
+        goto @C__git_garmin_speed_simulator_source_utils_Validators_mc_8_8_10_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_8_8_10_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 11 8 ]
+C__git_garmin_speed_simulator_source_utils_Validators_mc_11_15_11_53_begin:
+        %tmp.13 = lgetv %power;
+        symbol [ power %tmp.13 11 15 20 ];
+        %tmp.14 = 0;
+        %tmp.15 = gt %tmp.13 %tmp.14;
+        %tmp.16 = dup %tmp.15;
+        bf %tmp.16 @C__git_garmin_speed_simulator_source_utils_Validators_mc_11_28_11_53_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_11_28_11_53_true:
+        %tmp.17 = lgetv %power;
+        symbol [ power %tmp.17 11 28 33 ];
+        symbol [ PhysicsConstants %tmp.18 11 36 52 ];
+        %tmp.18 = getm $.PhysicsConstants;
+        symbol [ MAX_POWER %tmp.19 11 53 62 ];
+        %tmp.19 = getv %tmp.18 :MAX_POWER;
+        %tmp.20 = lt %tmp.17 %tmp.19;
+        %tmp.21 = and %tmp.15 %tmp.20;
+        push %tmp.21;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_11_28_11_53_end:
+        %tmp.22 = phi [%tmp.16 @C__git_garmin_speed_simulator_source_utils_Validators_mc_11_15_11_53_begin] [%tmp.21 @C__git_garmin_speed_simulator_source_utils_Validators_mc_11_28_11_53_true] [%tmp.22 @C__git_garmin_speed_simulator_source_utils_Validators_mc_11_28_11_53_end];
+        ret %tmp.22;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_7_40_12_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 15; @symbol_functiondef = [isValidCadence,15,20,34]; @symbol_param<0> = [cadence,15,35,42]; ]
+    static
+    function isValidCadence(cadence) {
+C__git_garmin_speed_simulator_source_utils_Validators_mc_15_44_20_4_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 16 8 ]
+C__git_garmin_speed_simulator_source_utils_Validators_mc_16_8_18_8_if_stmt:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_16_12_16_62_begin:
+        %tmp.1 = lgetv %cadence;
+        symbol [ cadence %tmp.1 16 12 19 ];
+        %tmp.2 = null;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bt %tmp.3 @C__git_garmin_speed_simulator_source_utils_Validators_mc_16_8_18_8_if_true;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_16_31_16_62_false:
+        %tmp.4 = lgetv %cadence;
+        symbol [ cadence %tmp.4 16 31 38 ];
+        %tmp.5 = as %tmp.4 { (!Null) };
+        symbol [ toString %tmp.6 16 39 47 ];
+        %tmp.6 = getv function %tmp.5 :toString;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        symbol [ equals %tmp.8 16 50 56 ];
+        %tmp.8 = getv function %tmp.7 :equals;
+        %tmp.9 = "NaN";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        push %tmp.10;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_16_31_16_62_end:
+        %tmp.11 = phi [%tmp.3 @C__git_garmin_speed_simulator_source_utils_Validators_mc_16_12_16_62_begin] [%tmp.10 @C__git_garmin_speed_simulator_source_utils_Validators_mc_16_31_16_62_false] [%tmp.11 @C__git_garmin_speed_simulator_source_utils_Validators_mc_16_31_16_62_end];
+        bf %tmp.11 @C__git_garmin_speed_simulator_source_utils_Validators_mc_16_8_18_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_16_8_18_8_if_true:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_16_65_18_8_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 17 12 ]
+        %tmp.12 = false;
+        ret %tmp.12;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_16_65_18_8_stop:
+        goto @C__git_garmin_speed_simulator_source_utils_Validators_mc_16_8_18_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_16_8_18_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 19 8 ]
+C__git_garmin_speed_simulator_source_utils_Validators_mc_19_15_19_57_begin:
+        %tmp.13 = lgetv %cadence;
+        symbol [ cadence %tmp.13 19 15 22 ];
+        %tmp.14 = 0;
+        %tmp.15 = gt %tmp.13 %tmp.14;
+        %tmp.16 = dup %tmp.15;
+        bf %tmp.16 @C__git_garmin_speed_simulator_source_utils_Validators_mc_19_30_19_57_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_19_30_19_57_true:
+        %tmp.17 = lgetv %cadence;
+        symbol [ cadence %tmp.17 19 30 37 ];
+        symbol [ PhysicsConstants %tmp.18 19 40 56 ];
+        %tmp.18 = getm $.PhysicsConstants;
+        symbol [ MAX_CADENCE %tmp.19 19 57 68 ];
+        %tmp.19 = getv %tmp.18 :MAX_CADENCE;
+        %tmp.20 = lt %tmp.17 %tmp.19;
+        %tmp.21 = and %tmp.15 %tmp.20;
+        push %tmp.21;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_19_30_19_57_end:
+        %tmp.22 = phi [%tmp.16 @C__git_garmin_speed_simulator_source_utils_Validators_mc_19_15_19_57_begin] [%tmp.21 @C__git_garmin_speed_simulator_source_utils_Validators_mc_19_30_19_57_true] [%tmp.22 @C__git_garmin_speed_simulator_source_utils_Validators_mc_19_30_19_57_end];
+        ret %tmp.22;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_15_44_20_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 23; @symbol_functiondef = [clampSpeed,23,20,30]; @symbol_param<0> = [speed,23,31,36]; ]
+    static
+    function clampSpeed(speed) {
+C__git_garmin_speed_simulator_source_utils_Validators_mc_23_38_30_4_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 24 8 ]
+C__git_garmin_speed_simulator_source_utils_Validators_mc_24_8_28_8_if_stmt:
+        %tmp.1 = lgetv %speed;
+        symbol [ speed %tmp.1 24 12 17 ];
+        symbol [ PhysicsConstants %tmp.2 24 20 36 ];
+        %tmp.2 = getm $.PhysicsConstants;
+        symbol [ MAX_SPEED %tmp.3 24 37 46 ];
+        %tmp.3 = getv %tmp.2 :MAX_SPEED;
+        %tmp.4 = gt %tmp.1 %tmp.3;
+        bf %tmp.4 @C__git_garmin_speed_simulator_source_utils_Validators_mc_24_8_28_8_if_false;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_24_8_28_8_if_true:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_24_48_26_8_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 25 12 ]
+        symbol [ PhysicsConstants %tmp.5 25 19 35 ];
+        %tmp.5 = getm $.PhysicsConstants;
+        symbol [ MAX_SPEED %tmp.6 25 36 45 ];
+        %tmp.6 = getv %tmp.5 :MAX_SPEED;
+        ret %tmp.6;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_24_48_26_8_stop:
+        goto @C__git_garmin_speed_simulator_source_utils_Validators_mc_24_8_28_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_24_8_28_8_if_false:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 26 15 ]
+C__git_garmin_speed_simulator_source_utils_Validators_mc_26_15_28_8_if_stmt:
+        %tmp.7 = lgetv %speed;
+        symbol [ speed %tmp.7 26 19 24 ];
+        symbol [ PhysicsConstants %tmp.8 26 27 43 ];
+        %tmp.8 = getm $.PhysicsConstants;
+        symbol [ MIN_SPEED %tmp.9 26 44 53 ];
+        %tmp.9 = getv %tmp.8 :MIN_SPEED;
+        %tmp.10 = lt %tmp.7 %tmp.9;
+        bf %tmp.10 @C__git_garmin_speed_simulator_source_utils_Validators_mc_26_15_28_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_26_15_28_8_if_true:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_26_55_28_8_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 27 12 ]
+        symbol [ PhysicsConstants %tmp.11 27 19 35 ];
+        %tmp.11 = getm $.PhysicsConstants;
+        symbol [ MIN_SPEED %tmp.12 27 36 45 ];
+        %tmp.12 = getv %tmp.11 :MIN_SPEED;
+        ret %tmp.12;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_26_55_28_8_stop:
+        goto @C__git_garmin_speed_simulator_source_utils_Validators_mc_26_15_28_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_26_15_28_8_if_end:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_24_8_28_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 29 8 ]
+        %tmp.13 = lgetv %speed;
+        symbol [ speed %tmp.13 29 15 20 ];
+        ret %tmp.13;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_23_38_30_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 33; @symbol_functiondef = [clampGradient,33,20,33]; @symbol_param<0> = [gradient,33,34,42]; ]
+    static
+    function clampGradient(gradient) {
+C__git_garmin_speed_simulator_source_utils_Validators_mc_33_44_40_4_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 34 8 ]
+C__git_garmin_speed_simulator_source_utils_Validators_mc_34_8_38_8_if_stmt:
+        %tmp.1 = lgetv %gradient;
+        symbol [ gradient %tmp.1 34 12 20 ];
+        symbol [ PhysicsConstants %tmp.2 34 23 39 ];
+        %tmp.2 = getm $.PhysicsConstants;
+        symbol [ MAX_GRADIENT %tmp.3 34 40 52 ];
+        %tmp.3 = getv %tmp.2 :MAX_GRADIENT;
+        %tmp.4 = gt %tmp.1 %tmp.3;
+        bf %tmp.4 @C__git_garmin_speed_simulator_source_utils_Validators_mc_34_8_38_8_if_false;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_34_8_38_8_if_true:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_34_54_36_8_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 35 12 ]
+        symbol [ PhysicsConstants %tmp.5 35 19 35 ];
+        %tmp.5 = getm $.PhysicsConstants;
+        symbol [ MAX_GRADIENT %tmp.6 35 36 48 ];
+        %tmp.6 = getv %tmp.5 :MAX_GRADIENT;
+        ret %tmp.6;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_34_54_36_8_stop:
+        goto @C__git_garmin_speed_simulator_source_utils_Validators_mc_34_8_38_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_34_8_38_8_if_false:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 36 15 ]
+C__git_garmin_speed_simulator_source_utils_Validators_mc_36_15_38_8_if_stmt:
+        %tmp.7 = lgetv %gradient;
+        symbol [ gradient %tmp.7 36 19 27 ];
+        symbol [ PhysicsConstants %tmp.8 36 30 46 ];
+        %tmp.8 = getm $.PhysicsConstants;
+        symbol [ MIN_GRADIENT %tmp.9 36 47 59 ];
+        %tmp.9 = getv %tmp.8 :MIN_GRADIENT;
+        %tmp.10 = lt %tmp.7 %tmp.9;
+        bf %tmp.10 @C__git_garmin_speed_simulator_source_utils_Validators_mc_36_15_38_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_36_15_38_8_if_true:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_36_61_38_8_start:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 37 12 ]
+        symbol [ PhysicsConstants %tmp.11 37 19 35 ];
+        %tmp.11 = getm $.PhysicsConstants;
+        symbol [ MIN_GRADIENT %tmp.12 37 36 48 ];
+        %tmp.12 = getv %tmp.11 :MIN_GRADIENT;
+        ret %tmp.12;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_36_61_38_8_stop:
+        goto @C__git_garmin_speed_simulator_source_utils_Validators_mc_36_15_38_8_if_end;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_36_15_38_8_if_end:
+C__git_garmin_speed_simulator_source_utils_Validators_mc_34_8_38_8_if_end:
+[ "C:\git\garmin-speed-simulator\source\utils\Validators.mc" 39 8 ]
+        %tmp.13 = lgetv %gradient;
+        symbol [ gradient %tmp.13 39 15 23 ];
+        ret %tmp.13;
+C__git_garmin_speed_simulator_source_utils_Validators_mc_33_44_40_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\source\utils\Validators.mc"; @line = 1; ]
+<init> {
+}

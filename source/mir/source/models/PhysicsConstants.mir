@@ -1,0 +1,41 @@
+[ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Lang,1,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 3; @symbol_moduledef = [PhysicsConstants,3,7,23]; ]
+module PhysicsConstants {
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 3; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 5; @position = 10; @symbol_constdef = [GRAVITY,5,10,17]; ]
+    const GRAVITY = 9.81;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 6; @position = 10; @symbol_constdef = [AIR_DENSITY,6,10,21]; ]
+    const AIR_DENSITY = 1.225;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 7; @position = 10; @symbol_constdef = [ROLLING_COEFFICIENT,7,10,29]; ]
+    const ROLLING_COEFFICIENT = 0.004;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 10; @position = 10; @symbol_constdef = [SMOOTHING_FACTOR_OLD,10,10,30]; ]
+    const SMOOTHING_FACTOR_OLD = 0.7;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 11; @position = 10; @symbol_constdef = [SMOOTHING_FACTOR_NEW,11,10,30]; ]
+    const SMOOTHING_FACTOR_NEW = 0.3;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 14; @position = 10; @symbol_constdef = [SPEED_NATIVE_NUM,14,10,26]; ]
+    const SPEED_NATIVE_NUM = 6;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 15; @position = 10; @symbol_constdef = [DISTANCE_NATIVE_NUM,15,10,29]; ]
+    const DISTANCE_NATIVE_NUM = 5;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 16; @position = 10; @symbol_constdef = [ASCENT_NATIVE_NUM,16,10,27]; ]
+    const ASCENT_NATIVE_NUM = 28;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 19; @position = 10; @symbol_constdef = [PHYSICS_ITERATIONS,19,10,28]; ]
+    const PHYSICS_ITERATIONS = 3;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 22; @position = 10; @symbol_constdef = [MAX_SPEED,22,10,19]; ]
+    const MAX_SPEED = 30.0;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 23; @position = 10; @symbol_constdef = [MIN_SPEED,23,10,19]; ]
+    const MIN_SPEED = 0.0;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 24; @position = 10; @symbol_constdef = [MAX_GRADIENT,24,10,22]; ]
+    const MAX_GRADIENT = 45.0;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 25; @position = 10; @symbol_constdef = [MIN_GRADIENT,25,10,22]; ]
+    const MIN_GRADIENT = -45.0;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 26; @position = 10; @symbol_constdef = [MAX_POWER,26,10,19]; ]
+    const MAX_POWER = 3000;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 27; @position = 10; @symbol_constdef = [MAX_CADENCE,27,10,21]; ]
+    const MAX_CADENCE = 200;
+}
+[ @file = "C:\git\garmin-speed-simulator\source\models\PhysicsConstants.mc"; @line = 1; ]
+<init> {
+}
