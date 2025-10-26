@@ -1,0 +1,560 @@
+[ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Test,1,13,17]; ]
+using Toybox.Test;
+[ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Lang,2,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 5; test = true; @symbol_classdef = [PhysicsEngineTest,5,6,23]; ]
+class PhysicsEngineTest {
+    [ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 9; test = true; @symbol_functiondef = [testBasicSpeedCalculation,9,13,38]; @symbol_param<0> = [logger,9,39,45]; ]
+    function testBasicSpeedCalculation(logger) {
+C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_start:
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 11 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_stop" ]
+        %bikeProfile.1 = local;
+        symbol [ bikeProfile %bikeProfile.1 11 12 23 ];
+        symbol [ BikeProfile %tmp.2 11 26 37 ];
+        %tmp.2 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.3 11 38 52 ];
+        %tmp.3 = getv function %tmp.2 :getBikeProfile;
+        %tmp.4 = "road";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %bikeProfile.1 %tmp.5;
+        symbol [ bikeProfile %bikeProfile.1 11 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 12 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_stop" ]
+        %wheelsetFactor.2 = local;
+        symbol [ wheelsetFactor %wheelsetFactor.2 12 12 26 ];
+        symbol [ BikeProfile %tmp.7 12 29 40 ];
+        %tmp.7 = getv ? :BikeProfile;
+        symbol [ getWheelsetFactor %tmp.8 12 41 58 ];
+        %tmp.8 = getv function %tmp.7 :getWheelsetFactor;
+        %tmp.9 = "medium";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %wheelsetFactor.2 %tmp.10;
+        symbol [ wheelsetFactor %wheelsetFactor.2 12 12 26 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 13 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_stop" ]
+        %riderProfile.3 = local;
+        symbol [ riderProfile %riderProfile.3 13 12 24 ];
+        symbol [ RiderProfile %tmp.14 13 31 43 ];
+        %tmp.14 = getv ? :RiderProfile;
+        %tmp.15 = 75.0;
+        %tmp.16 = 175.0;
+        %tmp.17 = 8.0;
+        %tmp.18 = lgetv %bikeProfile.1;
+        symbol [ bikeProfile %tmp.18 13 62 73 ];
+        %tmp.19 = lgetv %wheelsetFactor.2;
+        symbol [ wheelsetFactor %tmp.19 13 75 89 ];
+        %tmp.11 = newc %tmp.14 (%tmp.15, %tmp.16, %tmp.17, %tmp.18, %tmp.19);
+        lputv %riderProfile.3 %tmp.11;
+        symbol [ riderProfile %riderProfile.3 13 12 24 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 16 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_stop" ]
+        %engine.4 = local;
+        symbol [ engine %engine.4 16 12 18 ];
+        symbol [ PhysicsEngine %tmp.23 16 25 38 ];
+        %tmp.23 = getv ? :PhysicsEngine;
+        %tmp.24 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.24 16 39 51 ];
+        %tmp.25 = 0.0;
+        %tmp.26 = 0.0;
+        %tmp.20 = newc %tmp.23 (%tmp.24, %tmp.25, %tmp.26);
+        lputv %engine.4 %tmp.20;
+        symbol [ engine %engine.4 16 12 18 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 19 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_stop" ]
+        %speed.5 = local;
+        symbol [ speed %speed.5 19 12 17 ];
+        %tmp.27 = lgetv %engine.4;
+        symbol [ engine %tmp.27 19 20 26 ];
+        symbol [ calculateSpeed %tmp.28 19 27 41 ];
+        %tmp.28 = getv function %tmp.27 :calculateSpeed;
+        %tmp.29 = 200;
+        %tmp.30 = 90;
+        %tmp.31 = 0;
+        %tmp.32 = invoke %tmp.27 %tmp.28(%tmp.29, %tmp.30, %tmp.31);
+        lputv %speed.5 %tmp.32;
+        symbol [ speed %speed.5 19 12 17 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 22 8 ]
+        symbol [ Test %tmp.33 22 8 12 ];
+        %tmp.33 = getm $.Toybox.Test;
+        symbol [ assert %tmp.34 22 13 19 ];
+        %tmp.34 = getv function %tmp.33 :assert;
+        %tmp.35 = lgetv %speed.5;
+        symbol [ speed %tmp.35 22 20 25 ];
+        %tmp.36 = 5.0;
+        %tmp.37 = gt %tmp.35 %tmp.36;
+        invoke %tmp.33 %tmp.34(%tmp.37);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 23 8 ]
+        symbol [ Test %tmp.38 23 8 12 ];
+        %tmp.38 = getm $.Toybox.Test;
+        symbol [ assert %tmp.39 23 13 19 ];
+        %tmp.39 = getv function %tmp.38 :assert;
+        %tmp.40 = lgetv %speed.5;
+        symbol [ speed %tmp.40 23 20 25 ];
+        %tmp.41 = 15.0;
+        %tmp.42 = lt %tmp.40 %tmp.41;
+        invoke %tmp.38 %tmp.39(%tmp.42);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 24 8 ]
+        %tmp.43 = lgetv %logger;
+        symbol [ logger %tmp.43 24 8 14 ];
+        symbol [ debug %tmp.44 24 15 20 ];
+        %tmp.44 = getv function %tmp.43 :debug;
+        %tmp.45 = "Speed at 200W: ";
+        %tmp.46 = lgetv %speed.5;
+        symbol [ speed %tmp.46 24 41 46 ];
+        %tmp.47 = add %tmp.45 %tmp.46;
+        %tmp.48 = " m/s";
+        %tmp.49 = add %tmp.47 %tmp.48;
+        invoke %tmp.43 %tmp.44(%tmp.49);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 26 8 ]
+        %tmp.50 = true;
+        ret %tmp.50;
+C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_9_47_27_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 31; test = true; @symbol_functiondef = [testSpeedIncreasesWithPower,31,13,40]; @symbol_param<0> = [logger,31,41,47]; ]
+    function testSpeedIncreasesWithPower(logger) {
+C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_start:
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 32 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_stop" ]
+        %bikeProfile.1 = local;
+        symbol [ bikeProfile %bikeProfile.1 32 12 23 ];
+        symbol [ BikeProfile %tmp.2 32 26 37 ];
+        %tmp.2 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.3 32 38 52 ];
+        %tmp.3 = getv function %tmp.2 :getBikeProfile;
+        %tmp.4 = "road";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %bikeProfile.1 %tmp.5;
+        symbol [ bikeProfile %bikeProfile.1 32 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 33 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_stop" ]
+        %wheelsetFactor.2 = local;
+        symbol [ wheelsetFactor %wheelsetFactor.2 33 12 26 ];
+        symbol [ BikeProfile %tmp.7 33 29 40 ];
+        %tmp.7 = getv ? :BikeProfile;
+        symbol [ getWheelsetFactor %tmp.8 33 41 58 ];
+        %tmp.8 = getv function %tmp.7 :getWheelsetFactor;
+        %tmp.9 = "medium";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %wheelsetFactor.2 %tmp.10;
+        symbol [ wheelsetFactor %wheelsetFactor.2 33 12 26 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 34 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_stop" ]
+        %riderProfile.3 = local;
+        symbol [ riderProfile %riderProfile.3 34 12 24 ];
+        symbol [ RiderProfile %tmp.14 34 31 43 ];
+        %tmp.14 = getv ? :RiderProfile;
+        %tmp.15 = 75.0;
+        %tmp.16 = 175.0;
+        %tmp.17 = 8.0;
+        %tmp.18 = lgetv %bikeProfile.1;
+        symbol [ bikeProfile %tmp.18 34 62 73 ];
+        %tmp.19 = lgetv %wheelsetFactor.2;
+        symbol [ wheelsetFactor %tmp.19 34 75 89 ];
+        %tmp.11 = newc %tmp.14 (%tmp.15, %tmp.16, %tmp.17, %tmp.18, %tmp.19);
+        lputv %riderProfile.3 %tmp.11;
+        symbol [ riderProfile %riderProfile.3 34 12 24 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 36 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_stop" ]
+        %engine.4 = local;
+        symbol [ engine %engine.4 36 12 18 ];
+        symbol [ PhysicsEngine %tmp.23 36 25 38 ];
+        %tmp.23 = getv ? :PhysicsEngine;
+        %tmp.24 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.24 36 39 51 ];
+        %tmp.25 = 0.0;
+        %tmp.26 = 0.0;
+        %tmp.20 = newc %tmp.23 (%tmp.24, %tmp.25, %tmp.26);
+        lputv %engine.4 %tmp.20;
+        symbol [ engine %engine.4 36 12 18 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 39 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_stop" ]
+        %speed100.5 = local;
+        symbol [ speed100 %speed100.5 39 12 20 ];
+        %tmp.27 = lgetv %engine.4;
+        symbol [ engine %tmp.27 39 23 29 ];
+        symbol [ calculateSpeed %tmp.28 39 30 44 ];
+        %tmp.28 = getv function %tmp.27 :calculateSpeed;
+        %tmp.29 = 100;
+        %tmp.30 = 90;
+        %tmp.31 = 0;
+        %tmp.32 = invoke %tmp.27 %tmp.28(%tmp.29, %tmp.30, %tmp.31);
+        lputv %speed100.5 %tmp.32;
+        symbol [ speed100 %speed100.5 39 12 20 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 40 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_stop" ]
+        %speed200.6 = local;
+        symbol [ speed200 %speed200.6 40 12 20 ];
+        %tmp.33 = lgetv %engine.4;
+        symbol [ engine %tmp.33 40 23 29 ];
+        symbol [ calculateSpeed %tmp.34 40 30 44 ];
+        %tmp.34 = getv function %tmp.33 :calculateSpeed;
+        %tmp.35 = 200;
+        %tmp.36 = 90;
+        %tmp.37 = 10;
+        %tmp.38 = invoke %tmp.33 %tmp.34(%tmp.35, %tmp.36, %tmp.37);
+        lputv %speed200.6 %tmp.38;
+        symbol [ speed200 %speed200.6 40 12 20 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 41 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_stop" ]
+        %speed300.7 = local;
+        symbol [ speed300 %speed300.7 41 12 20 ];
+        %tmp.39 = lgetv %engine.4;
+        symbol [ engine %tmp.39 41 23 29 ];
+        symbol [ calculateSpeed %tmp.40 41 30 44 ];
+        %tmp.40 = getv function %tmp.39 :calculateSpeed;
+        %tmp.41 = 300;
+        %tmp.42 = 90;
+        %tmp.43 = 20;
+        %tmp.44 = invoke %tmp.39 %tmp.40(%tmp.41, %tmp.42, %tmp.43);
+        lputv %speed300.7 %tmp.44;
+        symbol [ speed300 %speed300.7 41 12 20 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 44 8 ]
+        symbol [ Test %tmp.45 44 8 12 ];
+        %tmp.45 = getm $.Toybox.Test;
+        symbol [ assert %tmp.46 44 13 19 ];
+        %tmp.46 = getv function %tmp.45 :assert;
+        %tmp.47 = lgetv %speed200.6;
+        symbol [ speed200 %tmp.47 44 20 28 ];
+        %tmp.48 = lgetv %speed100.5;
+        symbol [ speed100 %tmp.48 44 31 39 ];
+        %tmp.49 = gt %tmp.47 %tmp.48;
+        invoke %tmp.45 %tmp.46(%tmp.49);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 45 8 ]
+        symbol [ Test %tmp.50 45 8 12 ];
+        %tmp.50 = getm $.Toybox.Test;
+        symbol [ assert %tmp.51 45 13 19 ];
+        %tmp.51 = getv function %tmp.50 :assert;
+        %tmp.52 = lgetv %speed300.7;
+        symbol [ speed300 %tmp.52 45 20 28 ];
+        %tmp.53 = lgetv %speed200.6;
+        symbol [ speed200 %tmp.53 45 31 39 ];
+        %tmp.54 = gt %tmp.52 %tmp.53;
+        invoke %tmp.50 %tmp.51(%tmp.54);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 47 8 ]
+        %tmp.55 = lgetv %logger;
+        symbol [ logger %tmp.55 47 8 14 ];
+        symbol [ debug %tmp.56 47 15 20 ];
+        %tmp.56 = getv function %tmp.55 :debug;
+        %tmp.57 = "Speed at 100W: ";
+        %tmp.58 = lgetv %speed100.5;
+        symbol [ speed100 %tmp.58 47 41 49 ];
+        %tmp.59 = add %tmp.57 %tmp.58;
+        %tmp.60 = " m/s";
+        %tmp.61 = add %tmp.59 %tmp.60;
+        invoke %tmp.55 %tmp.56(%tmp.61);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 48 8 ]
+        %tmp.62 = lgetv %logger;
+        symbol [ logger %tmp.62 48 8 14 ];
+        symbol [ debug %tmp.63 48 15 20 ];
+        %tmp.63 = getv function %tmp.62 :debug;
+        %tmp.64 = "Speed at 200W: ";
+        %tmp.65 = lgetv %speed200.6;
+        symbol [ speed200 %tmp.65 48 41 49 ];
+        %tmp.66 = add %tmp.64 %tmp.65;
+        %tmp.67 = " m/s";
+        %tmp.68 = add %tmp.66 %tmp.67;
+        invoke %tmp.62 %tmp.63(%tmp.68);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 49 8 ]
+        %tmp.69 = lgetv %logger;
+        symbol [ logger %tmp.69 49 8 14 ];
+        symbol [ debug %tmp.70 49 15 20 ];
+        %tmp.70 = getv function %tmp.69 :debug;
+        %tmp.71 = "Speed at 300W: ";
+        %tmp.72 = lgetv %speed300.7;
+        symbol [ speed300 %tmp.72 49 41 49 ];
+        %tmp.73 = add %tmp.71 %tmp.72;
+        %tmp.74 = " m/s";
+        %tmp.75 = add %tmp.73 %tmp.74;
+        invoke %tmp.69 %tmp.70(%tmp.75);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 51 8 ]
+        %tmp.76 = true;
+        ret %tmp.76;
+C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_31_49_52_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 56; test = true; @symbol_functiondef = [testCoastDown,56,13,26]; @symbol_param<0> = [logger,56,27,33]; ]
+    function testCoastDown(logger) {
+C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_start:
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 57 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_stop" ]
+        %bikeProfile.1 = local;
+        symbol [ bikeProfile %bikeProfile.1 57 12 23 ];
+        symbol [ BikeProfile %tmp.2 57 26 37 ];
+        %tmp.2 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.3 57 38 52 ];
+        %tmp.3 = getv function %tmp.2 :getBikeProfile;
+        %tmp.4 = "road";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %bikeProfile.1 %tmp.5;
+        symbol [ bikeProfile %bikeProfile.1 57 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 58 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_stop" ]
+        %wheelsetFactor.2 = local;
+        symbol [ wheelsetFactor %wheelsetFactor.2 58 12 26 ];
+        symbol [ BikeProfile %tmp.7 58 29 40 ];
+        %tmp.7 = getv ? :BikeProfile;
+        symbol [ getWheelsetFactor %tmp.8 58 41 58 ];
+        %tmp.8 = getv function %tmp.7 :getWheelsetFactor;
+        %tmp.9 = "medium";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %wheelsetFactor.2 %tmp.10;
+        symbol [ wheelsetFactor %wheelsetFactor.2 58 12 26 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 59 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_stop" ]
+        %riderProfile.3 = local;
+        symbol [ riderProfile %riderProfile.3 59 12 24 ];
+        symbol [ RiderProfile %tmp.14 59 31 43 ];
+        %tmp.14 = getv ? :RiderProfile;
+        %tmp.15 = 75.0;
+        %tmp.16 = 175.0;
+        %tmp.17 = 8.0;
+        %tmp.18 = lgetv %bikeProfile.1;
+        symbol [ bikeProfile %tmp.18 59 62 73 ];
+        %tmp.19 = lgetv %wheelsetFactor.2;
+        symbol [ wheelsetFactor %tmp.19 59 75 89 ];
+        %tmp.11 = newc %tmp.14 (%tmp.15, %tmp.16, %tmp.17, %tmp.18, %tmp.19);
+        lputv %riderProfile.3 %tmp.11;
+        symbol [ riderProfile %riderProfile.3 59 12 24 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 61 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_stop" ]
+        %engine.4 = local;
+        symbol [ engine %engine.4 61 12 18 ];
+        symbol [ PhysicsEngine %tmp.23 61 25 38 ];
+        %tmp.23 = getv ? :PhysicsEngine;
+        %tmp.24 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.24 61 39 51 ];
+        %tmp.25 = 0.0;
+        %tmp.26 = 0.0;
+        %tmp.20 = newc %tmp.23 (%tmp.24, %tmp.25, %tmp.26);
+        lputv %engine.4 %tmp.20;
+        symbol [ engine %engine.4 61 12 18 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 64 8 ]
+        %tmp.27 = lgetv %engine.4;
+        symbol [ engine %tmp.27 64 8 14 ];
+        symbol [ calculateSpeed %tmp.28 64 15 29 ];
+        %tmp.28 = getv function %tmp.27 :calculateSpeed;
+        %tmp.29 = 200;
+        %tmp.30 = 90;
+        %tmp.31 = 0;
+        invoke %tmp.27 %tmp.28(%tmp.29, %tmp.30, %tmp.31);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 65 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_stop" ]
+        %speedWithPower.5 = local;
+        symbol [ speedWithPower %speedWithPower.5 65 12 26 ];
+        %tmp.32 = lgetv %engine.4;
+        symbol [ engine %tmp.32 65 29 35 ];
+        symbol [ getCurrentSpeed %tmp.33 65 36 51 ];
+        %tmp.33 = getv function %tmp.32 :getCurrentSpeed;
+        %tmp.34 = invoke %tmp.32 %tmp.33();
+        lputv %speedWithPower.5 %tmp.34;
+        symbol [ speedWithPower %speedWithPower.5 65 12 26 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 68 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_stop" ]
+        %speedAfterCoast.6 = local;
+        symbol [ speedAfterCoast %speedAfterCoast.6 68 12 27 ];
+        %tmp.35 = lgetv %engine.4;
+        symbol [ engine %tmp.35 68 30 36 ];
+        symbol [ calculateCoastDown %tmp.36 68 37 55 ];
+        %tmp.36 = getv function %tmp.35 :calculateCoastDown;
+        %tmp.37 = 1;
+        %tmp.38 = invoke %tmp.35 %tmp.36(%tmp.37);
+        lputv %speedAfterCoast.6 %tmp.38;
+        symbol [ speedAfterCoast %speedAfterCoast.6 68 12 27 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 71 8 ]
+        symbol [ Test %tmp.39 71 8 12 ];
+        %tmp.39 = getm $.Toybox.Test;
+        symbol [ assert %tmp.40 71 13 19 ];
+        %tmp.40 = getv function %tmp.39 :assert;
+        %tmp.41 = lgetv %speedAfterCoast.6;
+        symbol [ speedAfterCoast %tmp.41 71 20 35 ];
+        %tmp.42 = lgetv %speedWithPower.5;
+        symbol [ speedWithPower %tmp.42 71 38 52 ];
+        %tmp.43 = lt %tmp.41 %tmp.42;
+        invoke %tmp.39 %tmp.40(%tmp.43);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 72 8 ]
+        symbol [ Test %tmp.44 72 8 12 ];
+        %tmp.44 = getm $.Toybox.Test;
+        symbol [ assert %tmp.45 72 13 19 ];
+        %tmp.45 = getv function %tmp.44 :assert;
+        %tmp.46 = lgetv %speedAfterCoast.6;
+        symbol [ speedAfterCoast %tmp.46 72 20 35 ];
+        %tmp.47 = 0.0;
+        %tmp.48 = gte %tmp.46 %tmp.47;
+        invoke %tmp.44 %tmp.45(%tmp.48);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 74 8 ]
+        %tmp.49 = lgetv %logger;
+        symbol [ logger %tmp.49 74 8 14 ];
+        symbol [ debug %tmp.50 74 15 20 ];
+        %tmp.50 = getv function %tmp.49 :debug;
+        %tmp.51 = "Speed with power: ";
+        %tmp.52 = lgetv %speedWithPower.5;
+        symbol [ speedWithPower %tmp.52 74 44 58 ];
+        %tmp.53 = add %tmp.51 %tmp.52;
+        %tmp.54 = " m/s";
+        %tmp.55 = add %tmp.53 %tmp.54;
+        invoke %tmp.49 %tmp.50(%tmp.55);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 75 8 ]
+        %tmp.56 = lgetv %logger;
+        symbol [ logger %tmp.56 75 8 14 ];
+        symbol [ debug %tmp.57 75 15 20 ];
+        %tmp.57 = getv function %tmp.56 :debug;
+        %tmp.58 = "Speed after coast: ";
+        %tmp.59 = lgetv %speedAfterCoast.6;
+        symbol [ speedAfterCoast %tmp.59 75 45 60 ];
+        %tmp.60 = add %tmp.58 %tmp.59;
+        %tmp.61 = " m/s";
+        %tmp.62 = add %tmp.60 %tmp.61;
+        invoke %tmp.56 %tmp.57(%tmp.62);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 77 8 ]
+        %tmp.63 = true;
+        ret %tmp.63;
+C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_56_35_78_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 82; test = true; @symbol_functiondef = [testGradientEffects,82,13,32]; @symbol_param<0> = [logger,82,33,39]; ]
+    function testGradientEffects(logger) {
+C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_start:
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 83 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_stop" ]
+        %bikeProfile.1 = local;
+        symbol [ bikeProfile %bikeProfile.1 83 12 23 ];
+        symbol [ BikeProfile %tmp.2 83 26 37 ];
+        %tmp.2 = getv ? :BikeProfile;
+        symbol [ getBikeProfile %tmp.3 83 38 52 ];
+        %tmp.3 = getv function %tmp.2 :getBikeProfile;
+        %tmp.4 = "road";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %bikeProfile.1 %tmp.5;
+        symbol [ bikeProfile %bikeProfile.1 83 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 84 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_stop" ]
+        %wheelsetFactor.2 = local;
+        symbol [ wheelsetFactor %wheelsetFactor.2 84 12 26 ];
+        symbol [ BikeProfile %tmp.7 84 29 40 ];
+        %tmp.7 = getv ? :BikeProfile;
+        symbol [ getWheelsetFactor %tmp.8 84 41 58 ];
+        %tmp.8 = getv function %tmp.7 :getWheelsetFactor;
+        %tmp.9 = "medium";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %wheelsetFactor.2 %tmp.10;
+        symbol [ wheelsetFactor %wheelsetFactor.2 84 12 26 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 85 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_stop" ]
+        %riderProfile.3 = local;
+        symbol [ riderProfile %riderProfile.3 85 12 24 ];
+        symbol [ RiderProfile %tmp.14 85 31 43 ];
+        %tmp.14 = getv ? :RiderProfile;
+        %tmp.15 = 75.0;
+        %tmp.16 = 175.0;
+        %tmp.17 = 8.0;
+        %tmp.18 = lgetv %bikeProfile.1;
+        symbol [ bikeProfile %tmp.18 85 62 73 ];
+        %tmp.19 = lgetv %wheelsetFactor.2;
+        symbol [ wheelsetFactor %tmp.19 85 75 89 ];
+        %tmp.11 = newc %tmp.14 (%tmp.15, %tmp.16, %tmp.17, %tmp.18, %tmp.19);
+        lputv %riderProfile.3 %tmp.11;
+        symbol [ riderProfile %riderProfile.3 85 12 24 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 88 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_stop" ]
+        %engineFlat.4 = local;
+        symbol [ engineFlat %engineFlat.4 88 12 22 ];
+        symbol [ PhysicsEngine %tmp.23 88 29 42 ];
+        %tmp.23 = getv ? :PhysicsEngine;
+        %tmp.24 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.24 88 43 55 ];
+        %tmp.25 = 0.0;
+        %tmp.26 = 0.0;
+        %tmp.20 = newc %tmp.23 (%tmp.24, %tmp.25, %tmp.26);
+        lputv %engineFlat.4 %tmp.20;
+        symbol [ engineFlat %engineFlat.4 88 12 22 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 89 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_stop" ]
+        %speedFlat.5 = local;
+        symbol [ speedFlat %speedFlat.5 89 12 21 ];
+        %tmp.27 = lgetv %engineFlat.4;
+        symbol [ engineFlat %tmp.27 89 24 34 ];
+        symbol [ calculateSpeed %tmp.28 89 35 49 ];
+        %tmp.28 = getv function %tmp.27 :calculateSpeed;
+        %tmp.29 = 200;
+        %tmp.30 = 90;
+        %tmp.31 = 0;
+        %tmp.32 = invoke %tmp.27 %tmp.28(%tmp.29, %tmp.30, %tmp.31);
+        lputv %speedFlat.5 %tmp.32;
+        symbol [ speedFlat %speedFlat.5 89 12 21 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 92 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_stop" ]
+        %engineUphill.6 = local;
+        symbol [ engineUphill %engineUphill.6 92 12 24 ];
+        symbol [ PhysicsEngine %tmp.36 92 31 44 ];
+        %tmp.36 = getv ? :PhysicsEngine;
+        %tmp.37 = lgetv %riderProfile.3;
+        symbol [ riderProfile %tmp.37 92 45 57 ];
+        %tmp.38 = 5.0;
+        %tmp.39 = 0.0;
+        %tmp.33 = newc %tmp.36 (%tmp.37, %tmp.38, %tmp.39);
+        lputv %engineUphill.6 %tmp.33;
+        symbol [ engineUphill %engineUphill.6 92 12 24 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 93 8 ]
+        [ "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_start" "C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_stop" ]
+        %speedUphill.7 = local;
+        symbol [ speedUphill %speedUphill.7 93 12 23 ];
+        %tmp.40 = lgetv %engineUphill.6;
+        symbol [ engineUphill %tmp.40 93 26 38 ];
+        symbol [ calculateSpeed %tmp.41 93 39 53 ];
+        %tmp.41 = getv function %tmp.40 :calculateSpeed;
+        %tmp.42 = 200;
+        %tmp.43 = 90;
+        %tmp.44 = 0;
+        %tmp.45 = invoke %tmp.40 %tmp.41(%tmp.42, %tmp.43, %tmp.44);
+        lputv %speedUphill.7 %tmp.45;
+        symbol [ speedUphill %speedUphill.7 93 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 96 8 ]
+        symbol [ Test %tmp.46 96 8 12 ];
+        %tmp.46 = getm $.Toybox.Test;
+        symbol [ assert %tmp.47 96 13 19 ];
+        %tmp.47 = getv function %tmp.46 :assert;
+        %tmp.48 = lgetv %speedUphill.7;
+        symbol [ speedUphill %tmp.48 96 20 31 ];
+        %tmp.49 = lgetv %speedFlat.5;
+        symbol [ speedFlat %tmp.49 96 34 43 ];
+        %tmp.50 = lt %tmp.48 %tmp.49;
+        invoke %tmp.46 %tmp.47(%tmp.50);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 98 8 ]
+        %tmp.51 = lgetv %logger;
+        symbol [ logger %tmp.51 98 8 14 ];
+        symbol [ debug %tmp.52 98 15 20 ];
+        %tmp.52 = getv function %tmp.51 :debug;
+        %tmp.53 = "Speed on flat: ";
+        %tmp.54 = lgetv %speedFlat.5;
+        symbol [ speedFlat %tmp.54 98 41 50 ];
+        %tmp.55 = add %tmp.53 %tmp.54;
+        %tmp.56 = " m/s";
+        %tmp.57 = add %tmp.55 %tmp.56;
+        invoke %tmp.51 %tmp.52(%tmp.57);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 99 8 ]
+        %tmp.58 = lgetv %logger;
+        symbol [ logger %tmp.58 99 8 14 ];
+        symbol [ debug %tmp.59 99 15 20 ];
+        %tmp.59 = getv function %tmp.58 :debug;
+        %tmp.60 = "Speed uphill (5%): ";
+        %tmp.61 = lgetv %speedUphill.7;
+        symbol [ speedUphill %tmp.61 99 45 56 ];
+        %tmp.62 = add %tmp.60 %tmp.61;
+        %tmp.63 = " m/s";
+        %tmp.64 = add %tmp.62 %tmp.63;
+        invoke %tmp.58 %tmp.59(%tmp.64);
+[ "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc" 101 8 ]
+        %tmp.65 = true;
+        ret %tmp.65;
+C__git_garmin_speed_simulator_test_PhysicsEngineTest_mc_82_41_102_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\test\PhysicsEngineTest.mc"; @line = 1; ]
+<init> {
+}

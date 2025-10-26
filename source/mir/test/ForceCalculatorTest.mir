@@ -1,0 +1,522 @@
+[ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Test,1,13,17]; ]
+using Toybox.Test;
+[ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Lang,2,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [Math,3,13,17]; ]
+using Toybox.Math;
+[ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 6; test = true; @symbol_classdef = [ForceCalculatorTest,6,6,25]; ]
+class ForceCalculatorTest {
+    [ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 6; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 6; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 10; test = true; @symbol_functiondef = [testAirResistance,10,13,30]; @symbol_param<0> = [logger,10,31,37]; ]
+    function testAirResistance(logger) {
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_start:
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 11 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_stop" ]
+        %speed.1 = local;
+        symbol [ speed %speed.1 11 12 17 ];
+        %tmp.1 = 10.0;
+        lputv %speed.1 %tmp.1;
+        symbol [ speed %speed.1 11 12 17 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 12 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_stop" ]
+        %frontalArea.2 = local;
+        symbol [ frontalArea %frontalArea.2 12 12 23 ];
+        %tmp.2 = 0.4;
+        lputv %frontalArea.2 %tmp.2;
+        symbol [ frontalArea %frontalArea.2 12 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 14 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_stop" ]
+        %airResistance.3 = local;
+        symbol [ airResistance %airResistance.3 14 12 25 ];
+        symbol [ ForceCalculator %tmp.4 14 28 43 ];
+        %tmp.4 = getv ? :ForceCalculator;
+        symbol [ calculateAirResistance %tmp.5 14 44 66 ];
+        %tmp.5 = getv function %tmp.4 :calculateAirResistance;
+        %tmp.6 = lgetv %speed.1;
+        symbol [ speed %tmp.6 14 67 72 ];
+        %tmp.7 = lgetv %frontalArea.2;
+        symbol [ frontalArea %tmp.7 14 74 85 ];
+        %tmp.8 = invoke %tmp.4 %tmp.5(%tmp.6, %tmp.7);
+        lputv %airResistance.3 %tmp.8;
+        symbol [ airResistance %airResistance.3 14 12 25 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 17 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_stop" ]
+        %expected.4 = local;
+        symbol [ expected %expected.4 17 12 20 ];
+        %tmp.9 = 0.5;
+        %tmp.10 = 1.225;
+        %tmp.11 = mul %tmp.9 %tmp.10;
+        %tmp.12 = lgetv %frontalArea.2;
+        symbol [ frontalArea %tmp.12 17 37 48 ];
+        %tmp.13 = mul %tmp.11 %tmp.12;
+        %tmp.14 = lgetv %speed.1;
+        symbol [ speed %tmp.14 17 51 56 ];
+        %tmp.15 = mul %tmp.13 %tmp.14;
+        %tmp.16 = lgetv %speed.1;
+        symbol [ speed %tmp.16 17 59 64 ];
+        %tmp.17 = mul %tmp.15 %tmp.16;
+        lputv %expected.4 %tmp.17;
+        symbol [ expected %expected.4 17 12 20 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 19 8 ]
+        symbol [ Test %tmp.18 19 8 12 ];
+        %tmp.18 = getm $.Toybox.Test;
+        symbol [ assertEqual %tmp.19 19 13 24 ];
+        %tmp.19 = getv function %tmp.18 :assertEqual;
+        %tmp.20 = lgetv %airResistance.3;
+        symbol [ airResistance %tmp.20 19 25 38 ];
+        %tmp.21 = lgetv %expected.4;
+        symbol [ expected %tmp.21 19 40 48 ];
+        invoke %tmp.18 %tmp.19(%tmp.20, %tmp.21);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 20 8 ]
+        %tmp.22 = lgetv %logger;
+        symbol [ logger %tmp.22 20 8 14 ];
+        symbol [ debug %tmp.23 20 15 20 ];
+        %tmp.23 = getv function %tmp.22 :debug;
+        %tmp.24 = "Air resistance at 10 m/s: ";
+        %tmp.25 = lgetv %airResistance.3;
+        symbol [ airResistance %tmp.25 20 52 65 ];
+        %tmp.26 = add %tmp.24 %tmp.25;
+        %tmp.27 = " N";
+        %tmp.28 = add %tmp.26 %tmp.27;
+        invoke %tmp.22 %tmp.23(%tmp.28);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 22 8 ]
+        %tmp.29 = true;
+        ret %tmp.29;
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_10_39_23_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 27; test = true; @symbol_functiondef = [testAirResistanceSpeedSquared,27,13,42]; @symbol_param<0> = [logger,27,43,49]; ]
+    function testAirResistanceSpeedSquared(logger) {
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_start:
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 28 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_stop" ]
+        %frontalArea.1 = local;
+        symbol [ frontalArea %frontalArea.1 28 12 23 ];
+        %tmp.1 = 0.4;
+        lputv %frontalArea.1 %tmp.1;
+        symbol [ frontalArea %frontalArea.1 28 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 30 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_stop" ]
+        %resistance5.2 = local;
+        symbol [ resistance5 %resistance5.2 30 12 23 ];
+        symbol [ ForceCalculator %tmp.3 30 26 41 ];
+        %tmp.3 = getv ? :ForceCalculator;
+        symbol [ calculateAirResistance %tmp.4 30 42 64 ];
+        %tmp.4 = getv function %tmp.3 :calculateAirResistance;
+        %tmp.5 = 5.0;
+        %tmp.6 = lgetv %frontalArea.1;
+        symbol [ frontalArea %tmp.6 30 70 81 ];
+        %tmp.7 = invoke %tmp.3 %tmp.4(%tmp.5, %tmp.6);
+        lputv %resistance5.2 %tmp.7;
+        symbol [ resistance5 %resistance5.2 30 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 31 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_stop" ]
+        %resistance10.3 = local;
+        symbol [ resistance10 %resistance10.3 31 12 24 ];
+        symbol [ ForceCalculator %tmp.9 31 27 42 ];
+        %tmp.9 = getv ? :ForceCalculator;
+        symbol [ calculateAirResistance %tmp.10 31 43 65 ];
+        %tmp.10 = getv function %tmp.9 :calculateAirResistance;
+        %tmp.11 = 10.0;
+        %tmp.12 = lgetv %frontalArea.1;
+        symbol [ frontalArea %tmp.12 31 72 83 ];
+        %tmp.13 = invoke %tmp.9 %tmp.10(%tmp.11, %tmp.12);
+        lputv %resistance10.3 %tmp.13;
+        symbol [ resistance10 %resistance10.3 31 12 24 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 34 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_stop" ]
+        %ratio.4 = local;
+        symbol [ ratio %ratio.4 34 12 17 ];
+        %tmp.14 = lgetv %resistance10.3;
+        symbol [ resistance10 %tmp.14 34 20 32 ];
+        %tmp.15 = lgetv %resistance5.2;
+        symbol [ resistance5 %tmp.15 34 35 46 ];
+        %tmp.16 = div %tmp.14 %tmp.15;
+        lputv %ratio.4 %tmp.16;
+        symbol [ ratio %ratio.4 34 12 17 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 35 8 ]
+        symbol [ Test %tmp.17 35 8 12 ];
+        %tmp.17 = getm $.Toybox.Test;
+        symbol [ assert %tmp.18 35 13 19 ];
+        %tmp.18 = getv function %tmp.17 :assert;
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_35_20_35_43_begin:
+        %tmp.19 = lgetv %ratio.4;
+        symbol [ ratio %tmp.19 35 20 25 ];
+        %tmp.20 = 3.9;
+        %tmp.21 = gt %tmp.19 %tmp.20;
+        %tmp.22 = dup %tmp.21;
+        bf %tmp.22 @C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_35_35_35_43_end;
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_35_35_35_43_true:
+        %tmp.23 = lgetv %ratio.4;
+        symbol [ ratio %tmp.23 35 35 40 ];
+        %tmp.24 = 4.1;
+        %tmp.25 = lt %tmp.23 %tmp.24;
+        %tmp.26 = and %tmp.21 %tmp.25;
+        push %tmp.26;
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_35_35_35_43_end:
+        %tmp.27 = phi [%tmp.22 @C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_35_20_35_43_begin] [%tmp.26 @C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_35_35_35_43_true] [%tmp.27 @C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_35_35_35_43_end];
+        invoke %tmp.17 %tmp.18(%tmp.27);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 37 8 ]
+        %tmp.28 = lgetv %logger;
+        symbol [ logger %tmp.28 37 8 14 ];
+        symbol [ debug %tmp.29 37 15 20 ];
+        %tmp.29 = getv function %tmp.28 :debug;
+        %tmp.30 = "Resistance at 5 m/s: ";
+        %tmp.31 = lgetv %resistance5.2;
+        symbol [ resistance5 %tmp.31 37 47 58 ];
+        %tmp.32 = add %tmp.30 %tmp.31;
+        %tmp.33 = " N";
+        %tmp.34 = add %tmp.32 %tmp.33;
+        invoke %tmp.28 %tmp.29(%tmp.34);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 38 8 ]
+        %tmp.35 = lgetv %logger;
+        symbol [ logger %tmp.35 38 8 14 ];
+        symbol [ debug %tmp.36 38 15 20 ];
+        %tmp.36 = getv function %tmp.35 :debug;
+        %tmp.37 = "Resistance at 10 m/s: ";
+        %tmp.38 = lgetv %resistance10.3;
+        symbol [ resistance10 %tmp.38 38 48 60 ];
+        %tmp.39 = add %tmp.37 %tmp.38;
+        %tmp.40 = " N";
+        %tmp.41 = add %tmp.39 %tmp.40;
+        invoke %tmp.35 %tmp.36(%tmp.41);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 39 8 ]
+        %tmp.42 = lgetv %logger;
+        symbol [ logger %tmp.42 39 8 14 ];
+        symbol [ debug %tmp.43 39 15 20 ];
+        %tmp.43 = getv function %tmp.42 :debug;
+        %tmp.44 = "Ratio: ";
+        %tmp.45 = lgetv %ratio.4;
+        symbol [ ratio %tmp.45 39 33 38 ];
+        %tmp.46 = add %tmp.44 %tmp.45;
+        invoke %tmp.42 %tmp.43(%tmp.46);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 41 8 ]
+        %tmp.47 = true;
+        ret %tmp.47;
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_27_51_42_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 46; test = true; @symbol_functiondef = [testRollingResistance,46,13,34]; @symbol_param<0> = [logger,46,35,41]; ]
+    function testRollingResistance(logger) {
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_46_43_59_4_start:
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 47 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_46_43_59_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_46_43_59_4_stop" ]
+        %mass.1 = local;
+        symbol [ mass %mass.1 47 12 16 ];
+        %tmp.1 = 83.0;
+        lputv %mass.1 %tmp.1;
+        symbol [ mass %mass.1 47 12 16 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 48 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_46_43_59_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_46_43_59_4_stop" ]
+        %gradientRad.2 = local;
+        symbol [ gradientRad %gradientRad.2 48 12 23 ];
+        %tmp.2 = 0.0;
+        lputv %gradientRad.2 %tmp.2;
+        symbol [ gradientRad %gradientRad.2 48 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 50 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_46_43_59_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_46_43_59_4_stop" ]
+        %rollingResistance.3 = local;
+        symbol [ rollingResistance %rollingResistance.3 50 12 29 ];
+        symbol [ ForceCalculator %tmp.4 50 32 47 ];
+        %tmp.4 = getv ? :ForceCalculator;
+        symbol [ calculateRollingResistance %tmp.5 50 48 74 ];
+        %tmp.5 = getv function %tmp.4 :calculateRollingResistance;
+        %tmp.6 = lgetv %mass.1;
+        symbol [ mass %tmp.6 50 75 79 ];
+        %tmp.7 = lgetv %gradientRad.2;
+        symbol [ gradientRad %tmp.7 50 81 92 ];
+        %tmp.8 = invoke %tmp.4 %tmp.5(%tmp.6, %tmp.7);
+        lputv %rollingResistance.3 %tmp.8;
+        symbol [ rollingResistance %rollingResistance.3 50 12 29 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 53 8 ]
+        symbol [ Test %tmp.9 53 8 12 ];
+        %tmp.9 = getm $.Toybox.Test;
+        symbol [ assert %tmp.10 53 13 19 ];
+        %tmp.10 = getv function %tmp.9 :assert;
+        %tmp.11 = lgetv %rollingResistance.3;
+        symbol [ rollingResistance %tmp.11 53 20 37 ];
+        %tmp.12 = 3.2;
+        %tmp.13 = gt %tmp.11 %tmp.12;
+        invoke %tmp.9 %tmp.10(%tmp.13);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 54 8 ]
+        symbol [ Test %tmp.14 54 8 12 ];
+        %tmp.14 = getm $.Toybox.Test;
+        symbol [ assert %tmp.15 54 13 19 ];
+        %tmp.15 = getv function %tmp.14 :assert;
+        %tmp.16 = lgetv %rollingResistance.3;
+        symbol [ rollingResistance %tmp.16 54 20 37 ];
+        %tmp.17 = 3.3;
+        %tmp.18 = lt %tmp.16 %tmp.17;
+        invoke %tmp.14 %tmp.15(%tmp.18);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 56 8 ]
+        %tmp.19 = lgetv %logger;
+        symbol [ logger %tmp.19 56 8 14 ];
+        symbol [ debug %tmp.20 56 15 20 ];
+        %tmp.20 = getv function %tmp.19 :debug;
+        %tmp.21 = "Rolling resistance: ";
+        %tmp.22 = lgetv %rollingResistance.3;
+        symbol [ rollingResistance %tmp.22 56 46 63 ];
+        %tmp.23 = add %tmp.21 %tmp.22;
+        %tmp.24 = " N";
+        %tmp.25 = add %tmp.23 %tmp.24;
+        invoke %tmp.19 %tmp.20(%tmp.25);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 58 8 ]
+        %tmp.26 = true;
+        ret %tmp.26;
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_46_43_59_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 63; test = true; @symbol_functiondef = [testGravityForce,63,13,29]; @symbol_param<0> = [logger,63,30,36]; ]
+    function testGravityForce(logger) {
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_start:
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 64 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_stop" ]
+        %mass.1 = local;
+        symbol [ mass %mass.1 64 12 16 ];
+        %tmp.1 = 83.0;
+        lputv %mass.1 %tmp.1;
+        symbol [ mass %mass.1 64 12 16 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 67 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_stop" ]
+        %gradientRadFlat.2 = local;
+        symbol [ gradientRadFlat %gradientRadFlat.2 67 12 27 ];
+        %tmp.2 = 0.0;
+        lputv %gradientRadFlat.2 %tmp.2;
+        symbol [ gradientRadFlat %gradientRadFlat.2 67 12 27 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 68 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_stop" ]
+        %gravityFlat.3 = local;
+        symbol [ gravityFlat %gravityFlat.3 68 12 23 ];
+        symbol [ ForceCalculator %tmp.4 68 26 41 ];
+        %tmp.4 = getv ? :ForceCalculator;
+        symbol [ calculateGravityForce %tmp.5 68 42 63 ];
+        %tmp.5 = getv function %tmp.4 :calculateGravityForce;
+        %tmp.6 = lgetv %mass.1;
+        symbol [ mass %tmp.6 68 64 68 ];
+        %tmp.7 = lgetv %gradientRadFlat.2;
+        symbol [ gradientRadFlat %tmp.7 68 70 85 ];
+        %tmp.8 = invoke %tmp.4 %tmp.5(%tmp.6, %tmp.7);
+        lputv %gravityFlat.3 %tmp.8;
+        symbol [ gravityFlat %gravityFlat.3 68 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 71 8 ]
+        symbol [ Test %tmp.9 71 8 12 ];
+        %tmp.9 = getm $.Toybox.Test;
+        symbol [ assert %tmp.10 71 13 19 ];
+        %tmp.10 = getv function %tmp.9 :assert;
+        %tmp.11 = lgetv %gravityFlat.3;
+        symbol [ gravityFlat %tmp.11 71 20 31 ];
+        symbol [ abs %tmp.12 71 32 35 ];
+        %tmp.12 = getv function %tmp.11 :abs;
+        %tmp.13 = invoke %tmp.11 %tmp.12();
+        %tmp.14 = 0.1;
+        %tmp.15 = lt %tmp.13 %tmp.14;
+        invoke %tmp.9 %tmp.10(%tmp.15);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 74 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_stop" ]
+        %gradientRadUphill.4 = local;
+        symbol [ gradientRadUphill %gradientRadUphill.4 74 12 29 ];
+        symbol [ Math %tmp.16 74 32 36 ];
+        %tmp.16 = getm $.Toybox.Math;
+        symbol [ atan %tmp.17 74 37 41 ];
+        %tmp.17 = getv function %tmp.16 :atan;
+        %tmp.18 = 0.05;
+        %tmp.19 = invoke %tmp.16 %tmp.17(%tmp.18);
+        lputv %gradientRadUphill.4 %tmp.19;
+        symbol [ gradientRadUphill %gradientRadUphill.4 74 12 29 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 75 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_stop" ]
+        %gravityUphill.5 = local;
+        symbol [ gravityUphill %gravityUphill.5 75 12 25 ];
+        symbol [ ForceCalculator %tmp.21 75 28 43 ];
+        %tmp.21 = getv ? :ForceCalculator;
+        symbol [ calculateGravityForce %tmp.22 75 44 65 ];
+        %tmp.22 = getv function %tmp.21 :calculateGravityForce;
+        %tmp.23 = lgetv %mass.1;
+        symbol [ mass %tmp.23 75 66 70 ];
+        %tmp.24 = lgetv %gradientRadUphill.4;
+        symbol [ gradientRadUphill %tmp.24 75 72 89 ];
+        %tmp.25 = invoke %tmp.21 %tmp.22(%tmp.23, %tmp.24);
+        lputv %gravityUphill.5 %tmp.25;
+        symbol [ gravityUphill %gravityUphill.5 75 12 25 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 78 8 ]
+        symbol [ Test %tmp.26 78 8 12 ];
+        %tmp.26 = getm $.Toybox.Test;
+        symbol [ assert %tmp.27 78 13 19 ];
+        %tmp.27 = getv function %tmp.26 :assert;
+        %tmp.28 = lgetv %gravityUphill.5;
+        symbol [ gravityUphill %tmp.28 78 20 33 ];
+        %tmp.29 = 0;
+        %tmp.30 = gt %tmp.28 %tmp.29;
+        invoke %tmp.26 %tmp.27(%tmp.30);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 80 8 ]
+        %tmp.31 = lgetv %logger;
+        symbol [ logger %tmp.31 80 8 14 ];
+        symbol [ debug %tmp.32 80 15 20 ];
+        %tmp.32 = getv function %tmp.31 :debug;
+        %tmp.33 = "Gravity force (flat): ";
+        %tmp.34 = lgetv %gravityFlat.3;
+        symbol [ gravityFlat %tmp.34 80 48 59 ];
+        %tmp.35 = add %tmp.33 %tmp.34;
+        %tmp.36 = " N";
+        %tmp.37 = add %tmp.35 %tmp.36;
+        invoke %tmp.31 %tmp.32(%tmp.37);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 81 8 ]
+        %tmp.38 = lgetv %logger;
+        symbol [ logger %tmp.38 81 8 14 ];
+        symbol [ debug %tmp.39 81 15 20 ];
+        %tmp.39 = getv function %tmp.38 :debug;
+        %tmp.40 = "Gravity force (5% uphill): ";
+        %tmp.41 = lgetv %gravityUphill.5;
+        symbol [ gravityUphill %tmp.41 81 53 66 ];
+        %tmp.42 = add %tmp.40 %tmp.41;
+        %tmp.43 = " N";
+        %tmp.44 = add %tmp.42 %tmp.43;
+        invoke %tmp.38 %tmp.39(%tmp.44);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 83 8 ]
+        %tmp.45 = true;
+        ret %tmp.45;
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_63_38_84_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 88; test = true; @symbol_functiondef = [testTotalResistance,88,13,32]; @symbol_param<0> = [logger,88,33,39]; ]
+    function testTotalResistance(logger) {
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start:
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 89 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop" ]
+        %speed.1 = local;
+        symbol [ speed %speed.1 89 12 17 ];
+        %tmp.1 = 10.0;
+        lputv %speed.1 %tmp.1;
+        symbol [ speed %speed.1 89 12 17 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 90 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop" ]
+        %frontalArea.2 = local;
+        symbol [ frontalArea %frontalArea.2 90 12 23 ];
+        %tmp.2 = 0.4;
+        lputv %frontalArea.2 %tmp.2;
+        symbol [ frontalArea %frontalArea.2 90 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 91 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop" ]
+        %mass.3 = local;
+        symbol [ mass %mass.3 91 12 16 ];
+        %tmp.3 = 83.0;
+        lputv %mass.3 %tmp.3;
+        symbol [ mass %mass.3 91 12 16 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 92 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop" ]
+        %gradientRad.4 = local;
+        symbol [ gradientRad %gradientRad.4 92 12 23 ];
+        %tmp.4 = 0.0;
+        lputv %gradientRad.4 %tmp.4;
+        symbol [ gradientRad %gradientRad.4 92 12 23 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 94 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop" ]
+        %totalResistance.5 = local;
+        symbol [ totalResistance %totalResistance.5 94 12 27 ];
+        symbol [ ForceCalculator %tmp.6 94 30 45 ];
+        %tmp.6 = getv ? :ForceCalculator;
+        symbol [ calculateTotalResistance %tmp.7 94 46 70 ];
+        %tmp.7 = getv function %tmp.6 :calculateTotalResistance;
+        %tmp.8 = lgetv %speed.1;
+        symbol [ speed %tmp.8 95 12 17 ];
+        %tmp.9 = lgetv %frontalArea.2;
+        symbol [ frontalArea %tmp.9 95 19 30 ];
+        %tmp.10 = lgetv %mass.3;
+        symbol [ mass %tmp.10 95 32 36 ];
+        %tmp.11 = lgetv %gradientRad.4;
+        symbol [ gradientRad %tmp.11 95 38 49 ];
+        %tmp.12 = invoke %tmp.6 %tmp.7(%tmp.8, %tmp.9, %tmp.10, %tmp.11);
+        lputv %totalResistance.5 %tmp.12;
+        symbol [ totalResistance %totalResistance.5 94 12 27 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 99 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop" ]
+        %air.6 = local;
+        symbol [ air %air.6 99 12 15 ];
+        symbol [ ForceCalculator %tmp.14 99 18 33 ];
+        %tmp.14 = getv ? :ForceCalculator;
+        symbol [ calculateAirResistance %tmp.15 99 34 56 ];
+        %tmp.15 = getv function %tmp.14 :calculateAirResistance;
+        %tmp.16 = lgetv %speed.1;
+        symbol [ speed %tmp.16 99 57 62 ];
+        %tmp.17 = lgetv %frontalArea.2;
+        symbol [ frontalArea %tmp.17 99 64 75 ];
+        %tmp.18 = invoke %tmp.14 %tmp.15(%tmp.16, %tmp.17);
+        lputv %air.6 %tmp.18;
+        symbol [ air %air.6 99 12 15 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 100 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop" ]
+        %rolling.7 = local;
+        symbol [ rolling %rolling.7 100 12 19 ];
+        symbol [ ForceCalculator %tmp.20 100 22 37 ];
+        %tmp.20 = getv ? :ForceCalculator;
+        symbol [ calculateRollingResistance %tmp.21 100 38 64 ];
+        %tmp.21 = getv function %tmp.20 :calculateRollingResistance;
+        %tmp.22 = lgetv %mass.3;
+        symbol [ mass %tmp.22 100 65 69 ];
+        %tmp.23 = lgetv %gradientRad.4;
+        symbol [ gradientRad %tmp.23 100 71 82 ];
+        %tmp.24 = invoke %tmp.20 %tmp.21(%tmp.22, %tmp.23);
+        lputv %rolling.7 %tmp.24;
+        symbol [ rolling %rolling.7 100 12 19 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 101 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop" ]
+        %gravity.8 = local;
+        symbol [ gravity %gravity.8 101 12 19 ];
+        symbol [ ForceCalculator %tmp.26 101 22 37 ];
+        %tmp.26 = getv ? :ForceCalculator;
+        symbol [ calculateGravityForce %tmp.27 101 38 59 ];
+        %tmp.27 = getv function %tmp.26 :calculateGravityForce;
+        %tmp.28 = lgetv %mass.3;
+        symbol [ mass %tmp.28 101 60 64 ];
+        %tmp.29 = lgetv %gradientRad.4;
+        symbol [ gradientRad %tmp.29 101 66 77 ];
+        %tmp.30 = invoke %tmp.26 %tmp.27(%tmp.28, %tmp.29);
+        lputv %gravity.8 %tmp.30;
+        symbol [ gravity %gravity.8 101 12 19 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 102 8 ]
+        [ "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_start" "C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop" ]
+        %expected.9 = local;
+        symbol [ expected %expected.9 102 12 20 ];
+        %tmp.31 = lgetv %air.6;
+        symbol [ air %tmp.31 102 23 26 ];
+        %tmp.32 = lgetv %rolling.7;
+        symbol [ rolling %tmp.32 102 29 36 ];
+        %tmp.33 = add %tmp.31 %tmp.32;
+        %tmp.34 = lgetv %gravity.8;
+        symbol [ gravity %tmp.34 102 39 46 ];
+        %tmp.35 = add %tmp.33 %tmp.34;
+        lputv %expected.9 %tmp.35;
+        symbol [ expected %expected.9 102 12 20 ];
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 104 8 ]
+        symbol [ Test %tmp.36 104 8 12 ];
+        %tmp.36 = getm $.Toybox.Test;
+        symbol [ assertEqual %tmp.37 104 13 24 ];
+        %tmp.37 = getv function %tmp.36 :assertEqual;
+        %tmp.38 = lgetv %totalResistance.5;
+        symbol [ totalResistance %tmp.38 104 25 40 ];
+        %tmp.39 = lgetv %expected.9;
+        symbol [ expected %tmp.39 104 42 50 ];
+        invoke %tmp.36 %tmp.37(%tmp.38, %tmp.39);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 105 8 ]
+        %tmp.40 = lgetv %logger;
+        symbol [ logger %tmp.40 105 8 14 ];
+        symbol [ debug %tmp.41 105 15 20 ];
+        %tmp.41 = getv function %tmp.40 :debug;
+        %tmp.42 = "Total resistance: ";
+        %tmp.43 = lgetv %totalResistance.5;
+        symbol [ totalResistance %tmp.43 105 44 59 ];
+        %tmp.44 = add %tmp.42 %tmp.43;
+        %tmp.45 = " N";
+        %tmp.46 = add %tmp.44 %tmp.45;
+        invoke %tmp.40 %tmp.41(%tmp.46);
+[ "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc" 107 8 ]
+        %tmp.47 = true;
+        ret %tmp.47;
+C__git_garmin_speed_simulator_test_ForceCalculatorTest_mc_88_41_108_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\test\ForceCalculatorTest.mc"; @line = 1; ]
+<init> {
+}

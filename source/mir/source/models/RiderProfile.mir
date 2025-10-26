@@ -1,0 +1,199 @@
+[ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Lang,1,13,17]; ]
+using Toybox.Lang;
+[ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Math,2,13,17]; ]
+using Toybox.Math;
+[ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 4; @symbol_classdef = [RiderProfile,4,6,18]; ]
+class RiderProfile {
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 5; @position = 16; @symbol_vardef = [weight,5,16,22]; ]
+    private
+    var weight;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 6; @position = 16; @symbol_vardef = [height,6,16,22]; ]
+    private
+    var height;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 7; @position = 16; @symbol_vardef = [bikeWeight,7,16,26]; ]
+    private
+    var bikeWeight;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 8; @position = 16; @symbol_vardef = [bikeProfile,8,16,27]; ]
+    private
+    var bikeProfile;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 9; @position = 16; @symbol_vardef = [wheelsetFactor,9,16,30]; ]
+    private
+    var wheelsetFactor;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 12; @position = 16; @symbol_vardef = [totalMass,12,16,25]; ]
+    private
+    var totalMass;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 13; @position = 16; @symbol_vardef = [frontalArea,13,16,27]; ]
+    private
+    var frontalArea;
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 15; @symbol_functiondef = [initialize,15,13,23]; @symbol_param<0> = [riderWeight,15,24,35]; @symbol_param<1> = [riderHeight,15,37,48]; @symbol_param<2> = [bikeWt,15,50,56]; @symbol_param<3> = [bikePrf,15,58,65]; @symbol_param<4> = [wheelsetFct,15,67,78]; ]
+    function initialize(riderWeight, riderHeight, bikeWt, bikePrf, wheelsetFct) as Void {
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_15_80_25_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 16 8 ]
+        %tmp.1 = lgetv %riderWeight;
+        symbol [ riderWeight %tmp.1 16 17 28 ];
+        symbol [ weight ? 16 8 14 ];
+        putv self :weight %tmp.1;
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 17 8 ]
+        %tmp.2 = lgetv %riderHeight;
+        symbol [ riderHeight %tmp.2 17 17 28 ];
+        symbol [ height ? 17 8 14 ];
+        putv self :height %tmp.2;
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 18 8 ]
+        %tmp.3 = lgetv %bikeWt;
+        symbol [ bikeWt %tmp.3 18 21 27 ];
+        symbol [ bikeWeight ? 18 8 18 ];
+        putv self :bikeWeight %tmp.3;
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 19 8 ]
+        %tmp.4 = lgetv %bikePrf;
+        symbol [ bikePrf %tmp.4 19 22 29 ];
+        symbol [ bikeProfile ? 19 8 19 ];
+        putv self :bikeProfile %tmp.4;
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 20 8 ]
+        %tmp.5 = lgetv %wheelsetFct;
+        symbol [ wheelsetFct %tmp.5 20 25 36 ];
+        symbol [ wheelsetFactor ? 20 8 22 ];
+        putv self :wheelsetFactor %tmp.5;
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 23 8 ]
+        symbol [ weight %tmp.7 23 21 27 ];
+        %tmp.7 = getv ? :weight;
+        symbol [ bikeWeight %tmp.9 23 30 40 ];
+        %tmp.9 = getv ? :bikeWeight;
+        %tmp.10 = add %tmp.7 %tmp.9;
+        symbol [ toFloat %tmp.11 23 42 49 ];
+        %tmp.11 = getv function %tmp.10 :toFloat;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        symbol [ totalMass ? 23 8 17 ];
+        putv self :totalMass %tmp.12;
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 24 8 ]
+        %tmp.13 = self;
+        symbol [ calculateFrontalArea %tmp.14 24 22 42 ];
+        %tmp.14 = getv function %tmp.13 :calculateFrontalArea;
+        %tmp.15 = invoke %tmp.13 %tmp.14();
+        symbol [ frontalArea ? 24 8 19 ];
+        putv self :frontalArea %tmp.15;
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_15_80_25_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 27; @symbol_functiondef = [getTotalMass,27,13,25]; ]
+    function getTotalMass() {
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_27_28_29_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 28 8 ]
+        symbol [ totalMass %tmp.2 28 15 24 ];
+        %tmp.2 = getv ? :totalMass;
+        ret %tmp.2;
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_27_28_29_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 31; @symbol_functiondef = [getFrontalArea,31,13,27]; ]
+    function getFrontalArea() {
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_31_30_33_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 32 8 ]
+        symbol [ frontalArea %tmp.2 32 15 26 ];
+        %tmp.2 = getv ? :frontalArea;
+        ret %tmp.2;
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_31_30_33_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 35; @symbol_functiondef = [getBikeProfile,35,13,27]; ]
+    function getBikeProfile() {
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_35_30_37_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 36 8 ]
+        symbol [ bikeProfile %tmp.2 36 15 26 ];
+        %tmp.2 = getv ? :bikeProfile;
+        ret %tmp.2;
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_35_30_37_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 39; @symbol_functiondef = [getWheelsetFactor,39,13,30]; ]
+    function getWheelsetFactor() {
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_39_33_41_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 40 8 ]
+        symbol [ wheelsetFactor %tmp.2 40 15 29 ];
+        %tmp.2 = getv ? :wheelsetFactor;
+        ret %tmp.2;
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_39_33_41_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 43; @symbol_functiondef = [getWeight,43,13,22]; ]
+    function getWeight() {
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_43_25_45_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 44 8 ]
+        symbol [ weight %tmp.2 44 15 21 ];
+        %tmp.2 = getv ? :weight;
+        ret %tmp.2;
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_43_25_45_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 47; @symbol_functiondef = [getHeight,47,13,22]; ]
+    function getHeight() {
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_47_25_49_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 48 8 ]
+        symbol [ height %tmp.2 48 15 21 ];
+        %tmp.2 = getv ? :height;
+        ret %tmp.2;
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_47_25_49_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 51; @symbol_functiondef = [getBikeWeight,51,13,26]; ]
+    function getBikeWeight() {
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_51_29_53_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 52 8 ]
+        symbol [ bikeWeight %tmp.2 52 15 25 ];
+        %tmp.2 = getv ? :bikeWeight;
+        ret %tmp.2;
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_51_29_53_4_stop:
+    }
+    [ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 56; @symbol_functiondef = [calculateFrontalArea,56,21,41]; ]
+    private
+    function calculateFrontalArea() {
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_56_44_60_4_start:
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 57 8 ]
+        [ "C__git_garmin_speed_simulator_source_models_RiderProfile_mc_56_44_60_4_start" "C__git_garmin_speed_simulator_source_models_RiderProfile_mc_56_44_60_4_stop" ]
+        %heightM.1 = local;
+        symbol [ heightM %heightM.1 57 12 19 ];
+        symbol [ height %tmp.2 57 22 28 ];
+        %tmp.2 = getv ? :height;
+        %tmp.3 = 100.0;
+        %tmp.4 = div %tmp.2 %tmp.3;
+        lputv %heightM.1 %tmp.4;
+        symbol [ heightM %heightM.1 57 12 19 ];
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 58 8 ]
+        [ "C__git_garmin_speed_simulator_source_models_RiderProfile_mc_56_44_60_4_start" "C__git_garmin_speed_simulator_source_models_RiderProfile_mc_56_44_60_4_stop" ]
+        %baseArea.2 = local;
+        symbol [ baseArea %baseArea.2 58 12 20 ];
+        %tmp.5 = 0.0233;
+        symbol [ Math %tmp.6 58 32 36 ];
+        %tmp.6 = getm $.Toybox.Math;
+        symbol [ pow %tmp.7 58 37 40 ];
+        %tmp.7 = getv function %tmp.6 :pow;
+        %tmp.8 = lgetv %heightM.1;
+        symbol [ heightM %tmp.8 58 41 48 ];
+        %tmp.9 = 0.725;
+        %tmp.10 = invoke %tmp.6 %tmp.7(%tmp.8, %tmp.9);
+        %tmp.11 = mul %tmp.5 %tmp.10;
+        symbol [ Math %tmp.12 58 59 63 ];
+        %tmp.12 = getm $.Toybox.Math;
+        symbol [ pow %tmp.13 58 64 67 ];
+        %tmp.13 = getv function %tmp.12 :pow;
+        symbol [ weight %tmp.15 58 68 74 ];
+        %tmp.15 = getv ? :weight;
+        %tmp.16 = 0.425;
+        %tmp.17 = invoke %tmp.12 %tmp.13(%tmp.15, %tmp.16);
+        %tmp.18 = mul %tmp.11 %tmp.17;
+        lputv %baseArea.2 %tmp.18;
+        symbol [ baseArea %baseArea.2 58 12 20 ];
+[ "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc" 59 8 ]
+        %tmp.19 = lgetv %baseArea.2;
+        symbol [ baseArea %tmp.19 59 15 23 ];
+        symbol [ bikeProfile %tmp.21 59 26 37 ];
+        %tmp.21 = getv ? :bikeProfile;
+        symbol [ dragCoefficient %tmp.22 59 38 53 ];
+        %tmp.22 = getv %tmp.21 :dragCoefficient;
+        %tmp.23 = mul %tmp.19 %tmp.22;
+        ret %tmp.23;
+C__git_garmin_speed_simulator_source_models_RiderProfile_mc_56_44_60_4_stop:
+    }
+}
+[ @file = "C:\git\garmin-speed-simulator\source\models\RiderProfile.mc"; @line = 1; ]
+<init> {
+}
